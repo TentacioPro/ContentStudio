@@ -1,0 +1,24 @@
+# Secrets & local config
+.env
+.env.*
+*.local.*
+
+# Python / Node
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+build/
+
+# Logs & Playwright artifacts
+logs/
+playwright-report/
+test-results/
+
+# Private voice samples, raw renders, & channel CSV exports (keep out of public repo)
+media/voice_samples/
+media/renders/*.mp4
+media/renders/*.wav
+data/private_analytics/
