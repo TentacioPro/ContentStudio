@@ -1,14 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-26T16:42:17+05:30",
+  "generated_at": "2026-11-26T17:38:23+05:30",
   "project_filter": "contentstudio",
   "summary": {
     "session_count": 0,
     "total_active_minutes": 0,
-    "commit_count": 0,
+    "commit_count": 1,
     "models": {},
     "efforts": {}
   },
   "sessions": [],
-  "commits": []
+  "commits": [
+    {
+      "sha": "46e84970",
+      "ts": "2026-11-26T16:42:17+05:30",
+      "subject": "chore(stage-1): initialize ContentStudio with AGENTS.md and Codex Evidence Pack"
+    }
+  ]
 }

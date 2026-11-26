@@ -1,0 +1,48 @@
+# Contest Rubric, 8-Stage Lifecycle & Sprint Engineering Rules
+
+## 1. Official GFG × OpenAI Scoring Criteria (100 Points)
+
+| Criterion | Points | How `ContentStudio` Earns Maximum Points |
+|---|---:|---|
+| **Lifecycle Coverage & Depth** | **30** | Explicit artifacts across all **8 official stages**: `Understand, Plan, Build, Test, Review, Document, Ship, Automate`. |
+| **Codex Capability Use & Fit** | **25** | `AGENTS.md`, `.agents/skills/`, isolated git worktrees per spec, fresh-context `@codex review` PRs, scheduled tasks, and GitHub Actions. |
+| **Model & Reasoning-Effort Discipline** | **20** | Deliberate routing (`high` for architecture/specs/concurrency/security/review; `medium` for API/pipeline/tests; `low` for UI copy/fixtures) logged via `scripts/codex_evidence.py`. |
+| **Working Result & Engineering Craft** | **15** | 4-layer verification gate + key-free hosted Live URL + local GPU `XTTS-v2` / `Remotion` runnable release. |
+| **Problem Worth Solving & Originality** | **10** | Solves AI content slop with mandatory human taste gates, programmatic `Remotion` + local `XTTS-v2`, and real CSV retention feedback across 4 channels. |
+
+---
+
+## 2. The 12 `agent-engine` Sprint Principles (Operating OS)
+1. **Spec-to-TDD first:** Every spec defines `Goal`, `Non-goals`, `Interfaces`, `Invariants`, `Tempting but wrong`, and `Acceptance tests` (red first) before editing `src/`.
+2. **1 worker = 1 skill = 1 output:** Never dump 20 skills into one worker prompt.
+3. **Fresh context per task:** Orchestrator decomposes; each worker starts clean from `SPEC-NNN.md`.
+4. **1 task = 1 branch = 1 worktree:** Parallel work only on disjoint file sets (`max 3–5` subagents).
+5. **Model & reasoning-effort discipline:** `PLAN` in `high`, `IMPLEMENT` in `medium`/`low`, `REVIEW` in `high`.
+6. **Two-stage review:** Spec compliance first, then code quality (plus `@codex review` on GitHub PRs and screenshot QA on UI).
+7. **Bounded retries:** Max `3` repair attempts before escalating to owner (`Needs you`).
+8. **Hash-chained audit:** Canonical UTF-8/LF SHA-256 `spec_hash` & `output_hash` + append-only event log.
+9. **Task / Run / Attempt separation + idempotency keys:** Retries never duplicate renders or analytics rows.
+10. **Curator-gated learning (`Knowledge Factory`):** Workers flag missing rules/bugs; Curator + human review promotes verified lessons into `.agents/skills/` (never chaotic worker self-edits).
+11. **2% instruction budget:** Keep `AGENTS.md` lean; load `SKILL.md` only on demand.
+12. **4-Layer Full-Stack Gate (`scripts/gate.py`):** Fixes the unit-test-only blind spot from `agent-engine`.
+
+---
+
+## 3. Upgraded 4-Layer Verification Gate
+Every milestone before Ship must pass all four layers:
+1. **Layer 1 — Unit, Schema & Concurrency (`pytest` / `vitest`):** Storyboard bounds, *Hooked* rubric validation, CSV analytics parser, idempotency keys, secret redaction.
+2. **Layer 2 — Live API & Pipeline Integration (`pytest`):** Real FastAPI + SQLite WAL integration tests (no mocked DBs) + 4 behavioral eval patterns (tool choice/order, state outcome, multi-turn revision invalidating stale approvals, worker handoffs) + deterministic `FFmpeg`/`Remotion` video QA (duration, resolution `1080×1920`, `-16 LUFS` non-silent audio).
+3. **Layer 3 — Playwright Full-Stack UI/UX & Network E2E (`scripts/verify_e2e.py`):** Ported from `[local path]`: ephemeral local server, `1440px` / `768px` / `390px` viewports, **zero `pageerror`**, **zero HTTP `>=400`**, zero horizontal overflow, full 90s Live Demo user flow + screenshots/traces.
+4. **Layer 4 — Static Hygiene, Security & Codex Evidence Pack:** `ruff`, `pyright`, `tsc`/`eslint`, secret scan over `docs/codex-evidence/`, and running `python scripts/codex_evidence.py` to refresh `TIMELINE.json` & `TIMELINE.md`.
+
+---
+
+## 4. Eight Official Stages Checklist (Google Form Alignment)
+1. **Understand** → `CONTEXT.md`, hardware/TTS spike, competitive/design research.
+2. **Plan** → `specs/SPEC-001`..`SPEC-006` + red tests + SHA-256 spec hashes.
+3. **Build** → Scoped worktrees/branches using `.agents/skills/`.
+4. **Test** → 4-layer `scripts/gate.py` (`pytest` + API + Playwright + Video QA).
+5. **Review** → GitHub PRs tagged with **`@codex review`** + fresh-context UI screenshot QA.
+6. **Document** → `README.md`, setup guides, `docs/codex-evidence/PROMPTS.md`, `STAGE_SCORECARD.md`, `sessions/`.
+7. **Ship** → Deployed Live URL (key-free demo) + clean GitHub release instructions for local `XTTS-v2` + `Remotion`.
+8. **Automate** → `.github/workflows/ci.yml` + scheduled fixture/link/evidence check (`codex_evidence.py`).
