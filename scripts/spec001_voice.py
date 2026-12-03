@@ -66,6 +66,16 @@ def validate_word_timings(words, duration):
     return checked
 
 
+def encode_pcm(samples):
+    """Encode a mono XTTS waveform as signed 16-bit little-endian PCM."""
+    import numpy as np
+
+    samples = np.asarray(samples, dtype=np.float32)
+    if samples.ndim != 1 or not samples.size or not np.isfinite(samples).all() or not samples.any():
+        raise ValueError("XTTS-v2 returned empty, silent, or invalid audio for a synthesis chunk.")
+    return np.rint(np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes()
+
+
 def assemble_wav(path, pcm_chunks, sample_rate, pause_seconds=JOIN_PAUSE_SECONDS):
     pause = b"\x00\x00" * round(sample_rate * pause_seconds)
     with wave.open(str(path), "wb") as wav:
@@ -169,7 +179,6 @@ def synthesize(args):
         if not (args.model_dir / filename).is_file():
             raise ValueError(f"Missing local XTTS-v2 checkpoint file: {args.model_dir / filename}")
 
-    import numpy as np
     import torch
     from TTS.tts.configs.xtts_config import XttsConfig
     from TTS.tts.models.xtts import Xtts
@@ -236,10 +245,7 @@ def synthesize(args):
                 )
                 for chunk in chunks:
                     generated = model.inference(chunk, "en", latent, embedding, **settings)
-                    samples = np.asarray(generated["wav"], dtype=np.float32)
-                    if samples.ndim != 1 or not samples.size or not np.isfinite(samples).all() or not samples.any():
-                        raise ValueError("XTTS-v2 returned empty, silent, or invalid audio for a synthesis chunk.")
-                    clips.append(np.rint(np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes())
+                    clips.append(encode_pcm(generated["wav"]))
             torch.cuda.synchronize(0)
             allocator_peak = torch.cuda.max_memory_reserved(0)
             metrics["cuda_model_and_inference_seconds"] = time.monotonic() - cuda_started

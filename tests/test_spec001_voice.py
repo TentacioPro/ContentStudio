@@ -127,7 +127,6 @@ def write_test_wav(path):
 
 
 def install_synthesis_boundaries(monkeypatch, allocator_peak, device_peak):
-    pytest.importorskip("numpy", reason="XTTS PCM encoding uses NumPy")
     cuda = SimpleNamespace(
         is_available=lambda: True,
         device_count=lambda: 1,
@@ -186,6 +185,7 @@ def install_synthesis_boundaries(monkeypatch, allocator_peak, device_peak):
     monkeypatch.setattr(voice, "version", lambda package: "test")
     monkeypatch.setattr(voice, "read_device_memory", lambda: ("GPU-test", 1_200_000_000))
     monkeypatch.setattr(voice, "DeviceVramSampler", Sampler)
+    monkeypatch.setattr(voice, "encode_pcm", lambda samples: b"\x00\x20" * len(samples))
 
 
 @pytest.mark.parametrize(
