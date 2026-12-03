@@ -235,6 +235,8 @@ def short_word_clip(tmp_path_factory):
         {"word": "Supplementary", "start": 6.010, "end": 6.040},
         {"word": "I", "start": 7.000, "end": 7.010},
         {"word": "Supplementary", "start": 7.010, "end": 7.040},
+        {"word": "I", "start": 8.015625, "end": 8.0234375},
+        {"word": "Supplementary", "start": 8.0234375, "end": 8.03125},
     ]
     captions = save_captions(tmp_path, words)
 
@@ -263,6 +265,15 @@ def test_render_resolves_colliding_subframe_words(short_word_clip):
     assert max(shared, default=0) - min(shared, default=0) > 65
     reserved = gold_columns(frame_pixels(output, frame=168))
     assert reserved and max(reserved) - min(reserved) < 10
+
+
+def test_render_highlights_the_earliest_word_when_subframe_durations_tie(short_word_clip):
+    output, _, _ = short_word_clip
+
+    gold = gold_columns(frame_pixels(output, frame=192))
+
+    # Only the narrow first glyph to the left of center should be highlighted.
+    assert gold and max(gold) < 108 and max(gold) - min(gold) < 10
 
 
 def test_fallback_mix_has_audible_cue_at_reported_time(fallback_clip):
