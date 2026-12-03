@@ -276,14 +276,8 @@ def captions(args):
         raise ValueError(f"Missing local faster-whisper model directory: {args.model_dir}")
     duration = wav_duration(args.narration)
     model = WhisperModel(str(args.model_dir), device="cpu", compute_type="int8", local_files_only=True)
-    segments, _ = model.transcribe(
-        str(args.narration),
-        language="en",
-        word_timestamps=True,
-        beam_size=5,
-        vad_filter=False,
-        condition_on_previous_text=False,
-    )
+    settings = {"language": "en", "beam_size": 5, "vad_filter": False, "condition_on_previous_text": False}
+    segments, _ = model.transcribe(str(args.narration), word_timestamps=True, **settings)
     words = []
     for segment in segments:
         if not segment.words:
@@ -299,10 +293,7 @@ def captions(args):
             "ctranslate2": version("ctranslate2"),
             "device": model.model.device,
             "compute_type": model.model.compute_type,
-            "language": "en",
-            "beam_size": 5,
-            "vad_filter": False,
-            "condition_on_previous_text": False,
+            **settings,
             "word_count": len(words),
             "narration_duration_seconds": duration,
             "elapsed_seconds": time.monotonic() - started,

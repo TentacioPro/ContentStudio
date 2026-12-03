@@ -1,5 +1,9 @@
+import json
+import sys
 import wave
+from contextlib import nullcontext
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -114,3 +118,148 @@ def test_device_memory_uses_binary_mib():
 def test_device_memory_rejects_missing_or_ambiguous_gpu_reading(output):
     with pytest.raises(ValueError, match="NVIDIA"):
         voice.parse_device_memory(output)
+
+
+def write_test_wav(path):
+    with wave.open(str(path), "wb") as wav:
+        wav.setparams((1, 2, 1000, 0, "NONE", "not compressed"))
+        wav.writeframes(b"\x11\x00" * 1000)
+
+
+def install_synthesis_boundaries(monkeypatch, allocator_peak, device_peak):
+    pytest.importorskip("numpy", reason="XTTS PCM encoding uses NumPy")
+    cuda = SimpleNamespace(
+        is_available=lambda: True,
+        device_count=lambda: 1,
+        get_device_name=lambda device: "QA GPU",
+        reset_peak_memory_stats=lambda device: None,
+        synchronize=lambda device: None,
+        max_memory_reserved=lambda device: allocator_peak,
+    )
+    torch = SimpleNamespace(
+        __version__="test",
+        version=SimpleNamespace(cuda="test"),
+        cuda=cuda,
+        float32=object(),
+        manual_seed=lambda seed: None,
+        inference_mode=nullcontext,
+    )
+    config = SimpleNamespace(
+        load_json=lambda path: None,
+        audio=SimpleNamespace(output_sample_rate=1000),
+        temperature=0.75,
+        length_penalty=1.0,
+        repetition_penalty=5.0,
+        top_k=50,
+        top_p=0.85,
+        max_ref_len=30,
+        gpt_cond_len=30,
+        gpt_cond_chunk_len=4,
+        sound_norm_refs=False,
+    )
+    model = SimpleNamespace(
+        load_checkpoint=lambda *args, **kwargs: None,
+        to=lambda *args, **kwargs: None,
+        get_conditioning_latents=lambda **kwargs: (None, None),
+        inference=lambda *args, **kwargs: {"wav": [0.25] * 32_000},
+    )
+
+    class Sampler(nullcontext):
+        def __init__(self, gpu_uuid, interval_seconds):
+            super().__init__()
+            self.interval_seconds = interval_seconds
+
+        def metrics(self):
+            return {
+                "nvidia_sample_count": 3,
+                "nvidia_sample_interval_seconds": self.interval_seconds,
+                "nvidia_max_observed_sample_interval_seconds": self.interval_seconds,
+                "nvidia_observed_peak_used_bytes": device_peak,
+                "nvidia_peak_used_bytes": device_peak,
+                "nvidia_sampling_error": None,
+            }
+
+    monkeypatch.setitem(sys.modules, "torch", torch)
+    monkeypatch.setitem(sys.modules, "TTS.tts.configs.xtts_config", SimpleNamespace(XttsConfig=lambda: config))
+    xtts = SimpleNamespace(init_from_config=lambda config: model)
+    monkeypatch.setitem(sys.modules, "TTS.tts.models.xtts", SimpleNamespace(Xtts=xtts))
+    monkeypatch.setattr(voice, "version", lambda package: "test")
+    monkeypatch.setattr(voice, "read_device_memory", lambda: ("GPU-test", 1_200_000_000))
+    monkeypatch.setattr(voice, "DeviceVramSampler", Sampler)
+
+
+@pytest.mark.parametrize(
+    ("allocator_peak", "device_peak", "diagnostic"),
+    [
+        (2_100_000_000, 3_900_000_000, "NVIDIA device VRAM"),
+        (3_900_000_000, 3_700_000_000, "PyTorch allocator VRAM"),
+        (2_100_000_000, 3_700_000_000, None),
+    ],
+    ids=["device-over-cap", "allocator-over-cap", "below-both-caps"],
+)
+def test_synth_cli_enforces_vram_gate_and_records_measured_diagnostics(
+    tmp_path, monkeypatch, capsys, allocator_peak, device_peak, diagnostic
+):
+    install_synthesis_boundaries(monkeypatch, allocator_peak, device_peak)
+    script = tmp_path / "script.txt"
+    script.write_text("Check the voice output.", encoding="utf-8")
+    reference = tmp_path / "reference.wav"
+    write_test_wav(reference)
+    for filename in ("config.json", "model.pth", "vocab.json"):
+        (tmp_path / filename).touch()
+    audio = tmp_path / "narration.wav"
+    metrics = tmp_path / "synth.json"
+    monkeypatch.setattr(sys, "argv", [
+        "spec001_voice.py", "synth", "--script", str(script), "--reference", str(reference),
+        "--model-dir", str(tmp_path), "--output", str(audio), "--metrics", str(metrics),
+    ])
+
+    result = voice.main()
+
+    assert result == (1 if diagnostic else 0)
+    measured = json.loads(metrics.read_text(encoding="utf-8"))
+    assert measured["torch_max_reserved_bytes"] == allocator_peak
+    assert measured["nvidia_peak_used_bytes"] == device_peak
+    assert measured["narration_duration_seconds"] == 32.0
+    assert measured["narration_duration_in_target"] and measured["synthesis_completed"]
+    assert measured["vram_pass"] is (diagnostic is None)
+    assert audio.is_file()
+    stderr = capsys.readouterr().err
+    if diagnostic:
+        assert diagnostic in stderr
+        assert diagnostic in measured["error"]
+    else:
+        assert stderr == ""
+        assert "error" not in measured
+
+
+@pytest.mark.parametrize("end", [0.25, 0.625], ids=["zero-width", "valid"])
+def test_captions_cli_only_publishes_valid_word_intervals(tmp_path, monkeypatch, capsys, end):
+    word = SimpleNamespace(word=" Hello", start=0.25, end=end)
+    model = SimpleNamespace(
+        model=SimpleNamespace(device="cpu", compute_type="int8_float32"),
+        transcribe=lambda *args, **kwargs: (iter([SimpleNamespace(words=[word])]), None),
+    )
+    whisper = SimpleNamespace(WhisperModel=lambda *args, **kwargs: model)
+    monkeypatch.setitem(sys.modules, "faster_whisper", whisper)
+    monkeypatch.setattr(voice, "version", lambda package: "test")
+    audio = tmp_path / "narration.wav"
+    write_test_wav(audio)
+    output = tmp_path / "words.json"
+    metrics = tmp_path / "captions.json"
+    monkeypatch.setattr(sys, "argv", [
+        "spec001_voice.py", "captions", "--narration", str(audio), "--model-dir", str(tmp_path),
+        "--output", str(output), "--metrics", str(metrics),
+    ])
+
+    result = voice.main()
+
+    if end == 0.25:
+        assert result == 1
+        assert "Word timing 1" in capsys.readouterr().err
+        assert not output.exists()
+        assert not metrics.exists()
+    else:
+        assert result == 0
+        assert json.loads(output.read_text(encoding="utf-8")) == [{"word": "Hello", "start": 0.25, "end": 0.625}]
+        assert json.loads(metrics.read_text(encoding="utf-8"))["word_count"] == 1
