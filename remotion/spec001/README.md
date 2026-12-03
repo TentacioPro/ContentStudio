@@ -36,3 +36,5 @@ python -B scripts/spec001_render.py render --narration "$spikeVoice/narration.wa
 ```
 
 Both renderers normalize the FFmpeg mix to −16 LUFS and encode H.264 at 24 fps with AAC audio. The command publishes the MP4 to the requested local path after decoding both encoded streams and checking dimensions, duration, word timings, and encoded integrated loudness. Audition the opening, joins, closing, and the cue before accepting a narrated sample.
+
+Both renderers highlight a word on the frames whose start times are inside its interval. When a short word falls entirely between frame starts, it uses the frame that contains it. If several short words share that frame, the longest wins and ties go to the first word. A caption already scheduled on just that one frame keeps it. The original word timings remain in the JSON.

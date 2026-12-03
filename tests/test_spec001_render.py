@@ -159,13 +159,25 @@ def fallback_clip(tmp_path_factory):
     return output, invoke("fallback", "--output", output)
 
 
-def frame_peak(path, second):
+def frame_pixels(path, *, second=None, frame=None):
+    seek = ("-ss", second) if second is not None else ()
+    filters = "scale=216:384"
+    if frame is not None:
+        filters = rf"select=eq(n\,{frame}),{filters}"
     frame = ffmpeg(
-        "-ss", second, "-i", path, "-frames:v", 1, "-vf", "scale=108:192",
+        *seek, "-i", path, "-frames:v", 1, "-vf", filters,
         "-pix_fmt", "rgb24", "-f", "rawvideo", "-threads:v", "1", "pipe:1",
     )
-    assert len(frame) == 108 * 192 * 3
-    return max(frame)
+    assert len(frame) == 216 * 384 * 3
+    return list(zip(frame[::3], frame[1::3], frame[2::3]))
+
+
+def gold_columns(pixels):
+    return [
+        i % 216
+        for i, (r, g, b) in enumerate(pixels)
+        if r >= 185 and g >= 170 and g - b >= 45
+    ]
 
 
 def test_fallback_encodes_captions_and_public_safe_audio(fallback_clip):
@@ -177,9 +189,80 @@ def test_fallback_encodes_captions_and_public_safe_audio(fallback_clip):
     assert report["duration_seconds"] == 36
     assert -16.5 <= report["integrated_lufs"] <= -15.5
     assert report["cue_seconds"] == 11.5
-    assert frame_peak(output, 0) < 100
+    assert not gold_columns(frame_pixels(output, second=0))
     for second in (1, 18.5, 34):
-        assert frame_peak(output, second) > 160
+        assert len(gold_columns(frame_pixels(output, second=second))) > 10
+
+
+def test_active_highlight_moves_between_adjacent_words(fallback_clip):
+    output, result = fallback_clip
+    assert result.returncode == 0, result.stderr
+
+    gold_centers = []
+    for second in (0.75, 1.5):
+        pixels = frame_pixels(output, second=second)
+        active = gold_columns(pixels)
+        assert len(active) > 10
+        assert sum(min(rgb) >= 208 and max(rgb) - min(rgb) <= 18 for rgb in pixels) > 20
+        gold_centers.append(sum(active) / len(active))
+
+    assert gold_centers[1] - gold_centers[0] > 9
+
+
+def test_fallback_publishes_word_timings_used_by_qa(fallback_clip):
+    output, result = fallback_clip
+    assert result.returncode == 0, result.stderr
+    sidecar = output.with_suffix(".words.json")
+
+    checked = invoke("qa", "--input", output, "--captions", sidecar)
+
+    assert checked.returncode == 0, checked.stderr
+    assert json.loads(checked.stdout)["caption_words"] == 33
+    words = json.loads(sidecar.read_text(encoding="utf-8"))
+    assert words[0] == {"word": "A", "start": 0.5, "end": 1.12}
+    assert words[-1] == {"word": "again.", "start": 33.9, "end": 34.52}
+
+
+@pytest.fixture(scope="module")
+def short_word_clip(tmp_path_factory):
+    tmp_path = tmp_path_factory.mktemp("timing")
+    narration = tmp_path / "narration.wav"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=180:sample_rate=48000", "-t", 30, narration)
+    output = tmp_path / "short-word.mp4"
+    words = [
+        {"word": "Quick", "start": 5.020, "end": 5.040},
+        {"word": "I", "start": 6.002, "end": 6.010},
+        {"word": "Supplementary", "start": 6.010, "end": 6.040},
+        {"word": "I", "start": 7.000, "end": 7.010},
+        {"word": "Supplementary", "start": 7.010, "end": 7.040},
+    ]
+    captions = save_captions(tmp_path, words)
+
+    result = invoke(
+        "render", "--narration", narration, "--captions", captions,
+        "--output", output, "--engine", "ffmpeg",
+    )
+
+    assert result.returncode == 0, result.stderr
+    return output, captions, words
+
+
+def test_render_displays_a_word_between_frame_start_times(short_word_clip):
+    output, captions, words = short_word_clip
+
+    assert not gold_columns(frame_pixels(output, frame=119))
+    assert len(gold_columns(frame_pixels(output, frame=120))) > 10
+    assert not gold_columns(frame_pixels(output, frame=121))
+    assert json.loads(captions.read_text(encoding="utf-8")) == words
+
+
+def test_render_resolves_colliding_subframe_words(short_word_clip):
+    output, _, _ = short_word_clip
+
+    shared = gold_columns(frame_pixels(output, frame=144))
+    assert max(shared, default=0) - min(shared, default=0) > 65
+    reserved = gold_columns(frame_pixels(output, frame=168))
+    assert reserved and max(reserved) - min(reserved) < 10
 
 
 def test_fallback_mix_has_audible_cue_at_reported_time(fallback_clip):

@@ -1,11 +1,9 @@
 import React from "react";
-import { AbsoluteFill, Composition, registerRoot, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "remotion";
 
 function VerticalCaptions({ events }) {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const time = frame / fps;
-  const caption = events.find(({ start, end }) => start <= time && time < end);
+  const caption = events.find(({ first_frame, end_frame }) => first_frame <= frame && frame < end_frame);
 
   return (
     <AbsoluteFill

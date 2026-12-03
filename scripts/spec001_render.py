@@ -1,6 +1,7 @@
 """Render and verify local 1080x1920 samples for ContentStudio SPEC-001."""
 
 import argparse
+from itertools import groupby
 import json
 import math
 import os
@@ -174,7 +175,7 @@ def mix(source, directory, seconds):
     return normalized
 
 
-def caption_events(words):
+def caption_events(words, frames):
     groups = []
     for word in words:
         if (
@@ -185,16 +186,47 @@ def caption_events(words):
         ):
             groups.append([])
         groups[-1].append(word)
-    return [
-        {"start": word["start"], "end": word["end"], "active": index,
-         "line": [token["word"] for token in group]}
-        for group in groups
-        for index, word in enumerate(group)
-    ]
+    active_frames = [None] * frames
+    short_words = {}
+    for group in groups:
+        line = [token["word"] for token in group]
+        for index, word in enumerate(group):
+            start = math.ceil(word["start"] * FPS)
+            end = math.ceil(word["end"] * FPS)
+            event = {"first_frame": start, "end_frame": end, "active": index, "line": line}
+            if end > start:
+                active_frames[start:end] = [event] * (end - start)
+                continue
+
+            # This interval contains no frame start. Its whole duration falls in
+            # the preceding frame. On a collision, prefer the longest interval
+            # and keep the earlier word when durations are equal.
+            frame = start - 1
+            duration = round(word["end"] - word["start"], 9)
+            if frame not in short_words or duration > short_words[frame][0]:
+                short_words[frame] = (duration, event)
+
+    for frame, (_, event) in short_words.items():
+        existing = active_frames[frame]
+        # Preserve a caption whose only frame already starts within its interval.
+        if existing is None or existing["end_frame"] - existing["first_frame"] > 1:
+            active_frames[frame] = event
+
+    events = []
+    start = 0
+    for event, run in groupby(active_frames):
+        end = start + sum(1 for _ in run)
+        if event is not None:
+            events.append({**event, "first_frame": start, "end_frame": end})
+        start = end
+    return events
 
 
-def ass_time(seconds):
-    minutes, remainder = divmod(round(seconds * 100), 6000)
+def ass_time(frame):
+    # ASS stores centiseconds. A timestamp midway between frames keeps
+    # rounding on the correct side of each frame's presentation time.
+    centiseconds = round(max(0, frame - 0.5) * 100 / FPS)
+    minutes, remainder = divmod(centiseconds, 6000)
     whole, hundredths = divmod(remainder, 100)
     return f"0:{minutes:02}:{whole:02}.{hundredths:02}"
 
@@ -220,9 +252,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         words = [word.translate(unescapeable) for word in event["line"]]
         index = event["active"]
         words[index] = r"{\c&H76DCF9&}" + words[index] + r"{\r}"
-        start, end = ass_time(event["start"]), ass_time(event["end"])
-        if start != end:
-            rows.append(f"Dialogue: 0,{start},{end},Captions,,0,0,0,,{' '.join(words)}")
+        start, end = ass_time(event["first_frame"]), ass_time(event["end_frame"])
+        rows.append(f"Dialogue: 0,{start},{end},Captions,,0,0,0,,{' '.join(words)}")
     (directory / "captions.ass").write_text(header + "\n".join(rows) + "\n", encoding="utf-8")
     ffmpeg(
         "-f", "lavfi", "-i", f"color=c=0x11151c:s={WIDTH}x{HEIGHT}:r={FPS}",
@@ -272,7 +303,7 @@ def render(args):
         mixed = monotonic()
 
         rendered = directory / "rendered.mp4"
-        events = caption_events(words)
+        events = caption_events(words, frames)
         if args.engine == "remotion":
             render_remotion(audio, events, frames, directory, rendered, args.browser_executable)
         else:
