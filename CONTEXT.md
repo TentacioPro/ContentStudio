@@ -1,6 +1,6 @@
 # CONTEXT — ContentStudio (`Build with Codex`)
 
-Updated: `2026-11-26` · Repo: `[local path]` · Contest Portal: `https://www.geeksforgeeks.org/build-with-codex-access-code`
+Updated: `2026-12-03` · Repo: `[local path]` · Contest Portal: `https://www.geeksforgeeks.org/build-with-codex-access-code`
 
 ## 1. Challenge & Submission Contract
 - **Event:** GeeksforGeeks × OpenAI **Build with Codex: One-Month Challenge** (`2026-11-21` → `2026-12-21`, solo).
@@ -32,7 +32,7 @@ A **local-first AI Content Creator & Management Studio** for short-form English 
 
 ## 4. Calendar & Immediate Next Action
 - **Priority Window `Nov 26–29`:** Complete **Scaler × Wispr Flow (`[local path]`)** R1/R2 first.
-- **Next Step Here (`SPEC-001`):** Run the **Day-1 Hardware & Render Spike** (`specs/SPEC-001-voice-and-render-spike.md`) verifying `XTTS-v2` peak VRAM (`< 3.8 GB`), `faster-whisper` word timing, `FFmpeg` `-16 LUFS` SFX mix, and `Remotion` `1080×1920` output on this laptop before building UI.
+- **Next Step Here (`SPEC-001`):** Review the draft [one-day hardware and render spike](specs/SPEC-001-voice-and-render-spike.md) and confirm scope. After approval, run the spike and record the measured go/no-go. Confirm authorized reference audio before voice synthesis. The key-free demo uses pre-rendered samples.
 
 ## 5. Deep Context Docs
 - [docs/CONTEST_RUBRIC_AND_WORKFLOW.md](docs/CONTEST_RUBRIC_AND_WORKFLOW.md) — Official scoring rubric, 12 `agent-engine` sprint rules, 4-layer gate, and Codex Evidence workflow.

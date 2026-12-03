@@ -1,16 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-26T17:38:23+05:30",
+  "generated_at": "2026-12-03T21:00:27+05:30",
   "project_filter": "contentstudio",
   "summary": {
     "session_count": 0,
     "total_active_minutes": 0,
-    "commit_count": 1,
+    "commit_count": 2,
     "models": {},
     "efforts": {}
   },
   "sessions": [],
   "commits": [
+    {
+      "sha": "c55eab9f",
+      "ts": "2026-11-26T17:38:23+05:30",
+      "subject": "docs(stage-1): capture full Build-with-Codex context, specs, design studio rules, and skills"
+    },
     {
       "sha": "46e84970",
       "ts": "2026-11-26T16:42:17+05:30",
