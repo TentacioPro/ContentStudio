@@ -22,3 +22,5 @@ media/voice_samples/
 media/renders/*.mp4
 media/renders/*.wav
 data/private_analytics/
+
+docs/codex-evidence/sessions/raw/
