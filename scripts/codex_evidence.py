@@ -11,11 +11,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import ntpath
 import re
 import subprocess
 from collections import Counter
 from datetime import datetime, timedelta
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 GAP_MINUTES = 20
 
@@ -74,10 +75,116 @@ def _extract_content_text(content: object) -> str:
     return ""
 
 
+# Desktop exec can run arbitrary JavaScript. Recognize only a direct shell call
+# whose unmodified result is emitted, with a literal options object.
+_JS_STRING = r'"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"'
+_JS_LITERAL = rf'(?:{_JS_STRING}|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?|true|false|null|\[\s*(?:{_JS_STRING}(?:\s*,\s*{_JS_STRING})*)?\s*\])'
+_JS_PROPERTY = rf"(?P<key>[A-Za-z_]\w*)\s*:\s*(?P<value>{_JS_LITERAL})"
+_JS_FIELD = rf"[A-Za-z_]\w*\s*:\s*{_JS_LITERAL}"
+_JS_OPTIONS = rf"\{{\s*(?P<options>{_JS_FIELD}(?:\s*,\s*{_JS_FIELD})*)\s*,?\s*\}}"
+_DESKTOP_EXEC = rf"tools\.exec_command\s*\(\s*{_JS_OPTIONS}\s*\)"
+_DESKTOP_CALLS = (
+    re.compile(rf"text\s*\(\s*await\s+{_DESKTOP_EXEC}\s*\)\s*;?"),
+    re.compile(rf"(?:const|let)\s+(?P<result>[A-Za-z_$][\w$]*)\s*=\s*await\s+{_DESKTOP_EXEC}\s*;\s*text\s*\(\s*(?P=result)\s*\)\s*;?"),
+)
+_CLI_RECEIPT = re.compile(
+    r"Chunk ID: [0-9a-fA-F]+\r?\nWall time: [0-9.]+ seconds\r?\n"
+    r"(?:Process exited with code -?\d+|Process running with session ID \d+)(?:\r?\n|$)"
+)
+
+
+def _json_object(text: object) -> dict:
+    if isinstance(text, str):
+        try:
+            result = json.loads(text)
+        except ValueError:
+            return {}
+        if isinstance(result, dict):
+            return result
+    return {}
+
+
+def _contentstudio_workdir(path: object) -> bool:
+    if not isinstance(path, str) or not re.match(r"^d:[\\/]", path, re.IGNORECASE):
+        return False
+    # Avoid forms Win32 may reinterpret when opening a directory.
+    if any(component.endswith((" ", ".")) and component not in (".", "..") for component in re.split(r"[\\/]", path)):
+        return False
+    parts = PureWindowsPath(ntpath.normpath(path)).parts
+    return len(parts) >= 2 and parts[1].casefold() in ("contentstudio", "contentstudio-wt")
+
+
+def _desktop_shell_options(source: object) -> dict:
+    if not isinstance(source, str):
+        return {}
+    source = re.sub(r"\A// @exec:[^\r\n]*\r?\n", "", source.strip()).strip()
+    for pattern in _DESKTOP_CALLS:
+        match = pattern.fullmatch(source)
+        if match:
+            options = {}
+            for prop in re.finditer(_JS_PROPERTY, match["options"]):
+                key = prop["key"]
+                if key in options:
+                    return {}
+                try:
+                    options[key] = json.loads(prop["value"])
+                except ValueError:
+                    return {}
+            return options
+    return {}
+
+
+def _project_shell_call(payload: dict, cwd: str) -> str:
+    call = payload.get("type"), payload.get("name")
+    if call == ("function_call", "exec_command"):
+        options = _json_object(payload.get("arguments"))
+        output_type = "function_call_output"
+    elif call == ("custom_tool_call", "exec"):
+        options = _desktop_shell_options(payload.get("input"))
+        output_type = "custom_tool_call_output"
+    else:
+        return ""
+    command = options.get("cmd")
+    if isinstance(command, str) and command.strip() and _contentstudio_workdir(options.get("workdir", cwd)):
+        return output_type
+    return ""
+
+
+def _shell_execution_receipt(payload: dict) -> bool:
+    output = payload.get("output")
+    if payload.get("type") == "function_call_output":
+        return bool(_CLI_RECEIPT.match(_extract_content_text(output).lstrip()))
+    # Desktop emits the script status and the result of text(...) as separate
+    # blocks. Shell stdout remains nested in the result and is never matched.
+    if not isinstance(output, list) or len(output) != 2:
+        return False
+    header, result = output
+    if not (
+        isinstance(header, dict)
+        and header.get("type") == "input_text"
+        and isinstance(header.get("text"), str)
+        and header["text"].startswith("Script completed\n")
+        and isinstance(result, dict)
+        and result.get("type") == "input_text"
+    ):
+        return False
+    receipt = _json_object(result.get("text"))
+    return (
+        isinstance(receipt.get("wall_time_seconds"), (int, float))
+        and isinstance(receipt.get("output"), str)
+        and not any(key in receipt for key in ("error", "isError", "is_error"))
+        and (type(receipt.get("exit_code")) is int or type(receipt.get("session_id")) is int)
+    )
+
+
 def parse_codex_rollout(path: Path, project_filter: str = "contentstudio") -> dict | None:
     """Parse one Codex .jsonl rollout file safely."""
     session_id = path.stem
     cwd_raw = ""
+    turn_cwd = ""
+    contentstudio = project_filter.casefold() == "contentstudio"
+    project_worked = False
+    project_calls: dict[str, str] = {}
     models: Counter[str] = Counter()
     efforts: Counter[str] = Counter()
     timestamps: list[datetime] = []
@@ -115,8 +222,10 @@ def parse_codex_rollout(path: Path, project_filter: str = "contentstudio") -> di
             if dt:
                 timestamps.append(dt)
         elif otype == "turn_context":
-            if payload.get("cwd") and not cwd_raw:
-                cwd_raw = str(payload["cwd"])
+            if isinstance(payload.get("cwd"), str) and payload["cwd"]:
+                turn_cwd = payload["cwd"]
+                if not cwd_raw:
+                    cwd_raw = turn_cwd
             if payload.get("model"):
                 models[str(payload["model"])] += 1
             if payload.get("effort"):
@@ -141,18 +250,35 @@ def parse_codex_rollout(path: Path, project_filter: str = "contentstudio") -> di
         elif otype == "response_item":
             ptype = payload.get("type")
             role = payload.get("role")
+            call_id = payload.get("call_id")
             if ptype in ("function_call", "custom_tool_call"):
                 tool_calls += 1
+                if contentstudio and not project_worked and isinstance(call_id, str) and call_id:
+                    project_calls.pop(call_id, None)
+                    expected = _project_shell_call(payload, turn_cwd or cwd_raw)
+                    if expected:
+                        project_calls[call_id] = expected
                 if dt:
                     timestamps.append(dt)
+            elif (
+                ptype in ("function_call_output", "custom_tool_call_output")
+                and isinstance(call_id, str)
+                and project_calls.pop(call_id, None) == ptype
+                and _shell_execution_receipt(payload)
+            ):
+                project_worked = True
+                project_calls.clear()
             elif ptype == "message" and role == "user":
                 txt = _extract_content_text(payload.get("content")).strip()
                 if txt and not txt.startswith(BOILERPLATE_PREFIXES):
-                    prompts.append(sanitize_text(txt)[:240])
+                    if not contentstudio:
+                        prompts.append(sanitize_text(txt)[:240])
                     if dt:
                         timestamps.append(dt)
 
-    if project_filter and project_filter.lower() not in cwd_raw.lower():
+    if contentstudio and not project_worked:
+        return None
+    if not contentstudio and project_filter and project_filter.lower() not in cwd_raw.lower():
         return None
     if not timestamps:
         return None
@@ -161,7 +287,7 @@ def parse_codex_rollout(path: Path, project_filter: str = "contentstudio") -> di
     active_minutes = compute_active_minutes(timestamps, gap_minutes=GAP_MINUTES)
     return {
         "session_id": session_id,
-        "cwd": cwd_raw,
+        "cwd": "ContentStudio" if contentstudio else cwd_raw,
         "start": timestamps[0].isoformat(),
         "end": timestamps[-1].isoformat(),
         "active_minutes": active_minutes,
@@ -281,7 +407,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Export sanitized Codex Evidence Pack timeline.")
     parser.add_argument("--repo", default=".", help="Target repository directory")
     parser.add_argument("--codex-root", default=str(Path.home() / ".codex" / "sessions"), help="Codex sessions directory")
-    parser.add_argument("--project", default="contentstudio", help="Substring match against session cwd")
+    parser.add_argument("--project", default="contentstudio", help="ContentStudio execution evidence by default. Other values match session cwd substrings.")
     args = parser.parse_args()
 
     repo = Path(args.repo).resolve()
