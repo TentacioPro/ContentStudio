@@ -1,8 +1,24 @@
+[build-system]
+requires = ["setuptools>=65.5.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "contentstudio"
 version = "0.1.0"
 description = "Local-first AI Content Creator & Management Studio"
 requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.165.1",
+    "pydantic==2.14.4",
+    "starlette==1.10.0",
+    "uvicorn==0.55.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["contentstudio", "contentstudio.*"]
+
+[tool.setuptools.package-data]
+contentstudio = ["data/*.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
