@@ -126,6 +126,17 @@ def test_ideation_rejects_invalid_content(update, code):
     assert error.value.code == code
 
 
+def test_ideation_requires_a_source_even_when_all_hooks_are_unsourced():
+    payload = sample_ideation()
+    payload["sources"] = []
+    for candidate in payload["candidates"]:
+        candidate.pop("source_ids", None)
+
+    with pytest.raises(ContentValidationError) as error:
+        normalize_ideation(payload)
+    assert error.value.code == "source_count"
+
+
 def test_ideation_accepts_five_distinct_candidates():
     payload = sample_ideation()
     payload["candidates"].extend([
@@ -153,6 +164,22 @@ def test_rubric_requires_a_contiguous_trigger_visual_evidence_and_investment_det
         "variable_reward": {"points": 0, "reason": "The reward has no cited source."},
         "investment": {"points": 0, "reason": "The investment detail is missing."},
     }
+
+
+def test_rubric_requires_reward_detail_even_for_a_sourced_reward():
+    payload = sample_ideation()
+    payload["candidates"][0]["reward_detail"] = "  \t  "
+
+    reward = score_candidates(normalize_ideation(payload))[0]["checks"]["variable_reward"]
+    assert reward == {"points": 0, "reason": "The reward detail is missing."}
+
+
+def test_action_awards_a_visual_hook_at_the_nine_word_limit():
+    payload = sample_ideation()
+    payload["candidates"][0]["text"] = "One exit code beats a full page of reassurance."
+
+    action = score_candidates(normalize_ideation(payload))[0]["checks"]["action"]
+    assert action["points"] == 1
 
 
 def test_trigger_comparison_casefolds_the_same_unicode_tokens():
@@ -295,6 +322,27 @@ def test_compiler_emits_the_full_versioned_storyboard():
     assert canonical_sha256(storyboard) == canonical_sha256(independent)
 
 
+def test_compiler_normalizes_the_angle_on_direct_calls():
+    payload, draft = demo_compile_input()
+    selection = {**DEMO_SELECTION, "angle": "  Check\t the exit  code before you trust the summary.  "}
+
+    storyboard = compile_storyboard(normalize_ideation(payload), selection, draft)
+    assert storyboard["angle"] == "Check the exit code before you trust the summary."
+
+
+@pytest.mark.parametrize(("angle", "code"), [
+    ("   ", "invalid_text"),
+    ("Check the exit code.\nOpen the saved result.", "multiline_angle"),
+])
+def test_compiler_rejects_invalid_angles_on_direct_calls(angle, code):
+    payload, draft = demo_compile_input()
+    selection = {**DEMO_SELECTION, "angle": angle}
+
+    with pytest.raises(ContentValidationError) as error:
+        compile_storyboard(normalize_ideation(payload), selection, draft)
+    assert error.value.code == code
+
+
 @pytest.mark.parametrize(("text", "expected"), [
     ("we’re owner's 30-second 12.5", ["we’re", "owner's", "30-second", "12", "5"]),
     (" --, ' ’ ... ! _", []),
@@ -369,6 +417,61 @@ def test_compiler_rejects_invalid_drafts(update, code):
     with pytest.raises(ContentValidationError) as error:
         compile_storyboard(normalize_ideation(payload), DEMO_SELECTION, draft)
     assert error.value.code == code
+
+
+@pytest.mark.parametrize("missing_phase", ["setup", "payoff"])
+def test_compiler_requires_both_setup_and_payoff_phases(missing_phase):
+    payload, draft = demo_compile_input()
+    setup, payoff, close = draft["body"]
+    remaining_phase = payoff if missing_phase == "setup" else setup
+    draft["body"] = [
+        {**setup, "phase": remaining_phase["phase"]},
+        {**payoff, "phase": remaining_phase["phase"]},
+        close,
+    ]
+
+    with pytest.raises(ContentValidationError) as error:
+        compile_storyboard(normalize_ideation(payload), DEMO_SELECTION, draft)
+    assert error.value.code == "phase_order"
+
+
+def test_compiler_rejects_a_second_close_in_an_otherwise_valid_phase_order():
+    payload, draft = demo_compile_input()
+    setup, payoff, close = draft["body"]
+    draft["body"] = [
+        setup,
+        payoff,
+        {**close, "text": "Before you ship, keep three things together.", "duration_hint": 4},
+        {**close, "text": "Keep the command, its exit code, and the actual failing check.", "duration_hint": 4},
+    ]
+
+    with pytest.raises(ContentValidationError) as error:
+        compile_storyboard(normalize_ideation(payload), DEMO_SELECTION, draft)
+    assert error.value.code == "phase_order"
+
+
+def test_compiler_accepts_eight_beats():
+    payload, draft = demo_compile_input()
+    setup, payoff, close = draft["body"]
+    draft["body"] = [
+        {**setup, "duration_hint": 3, "text": "The first batch in this example"},
+        {**setup, "duration_hint": 3, "text": "prints twelve passed. The summary looks"},
+        {**setup, "duration_hint": 3, "text": "reassuring, but a later check is still running."},
+        {**payoff, "duration_hint": 5, "text": "The later check fails and the full command exits with status one."},
+        {**payoff, "duration_hint": 4, "text": "Open the saved results and find the failed check."},
+        {
+            **payoff,
+            "duration_hint": 7,
+            "text": "The earlier line described one batch. The exit code and results tell you how the whole run ended.",
+        },
+        close,
+    ]
+
+    storyboard = compile_storyboard(normalize_ideation(payload), DEMO_SELECTION, draft)
+    assert [beat["phase"] for beat in storyboard["beats"]] == [
+        "hook", "setup", "setup", "setup", "payoff", "payoff", "payoff", "close",
+    ]
+    assert storyboard["duration_seconds"] == 36
 
 
 def test_beat_command_normalizes_without_resolving_current_sources():
