@@ -31,7 +31,7 @@ A **local-first AI Content Creator & Management Studio** for short-form English 
 
 ## 4. Calendar & Immediate Next Action
 - **Priority Window `Nov 26–29`:** Complete **Scaler × Wispr Flow (`[local path]`)** R1/R2 first.
-- **Next Step Here (`SPEC-002`)** — Review and approve the revised [storyboard compiler and human hook gate](specs/SPEC-002-storyboard-and-hook-gates.md). After approval, build the deterministic compiler, two-gate task service, approval receipt, and one matched captions-only demo fixture. Carry that receipt and media into SPEC-003 for final approval and first export. [SPEC-001 evidence](docs/codex-evidence/SPEC-001-spike.md)
+- **Next Step Here** — [SPEC-002](specs/SPEC-002-storyboard-and-hook-gates.md) is complete. Await owner direction before starting any next spec. [Verification evidence](docs/codex-evidence/STAGE_SCORECARD.md)
 
 ## 5. Deep Context Docs
 - [docs/CONTEST_RUBRIC_AND_WORKFLOW.md](docs/CONTEST_RUBRIC_AND_WORKFLOW.md) — Official scoring rubric, 12 `agent-engine` sprint rules, 4-layer gate, and Codex Evidence workflow.

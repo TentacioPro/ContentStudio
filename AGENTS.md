@@ -1,7 +1,7 @@
 # AGENTS.md — ContentStudio
 
 **Challenge:** GeeksforGeeks × OpenAI *Build with Codex* (1-Month Challenge, `2026-11-21` → `2026-12-21`).  
-**Goal:** A local-first short-form **Content Creator & Management Studio** (`English` local voice cloning via `XTTS-v2`, `faster-whisper` captions, `Remotion` + `FFmpeg` rendering, *Hooked* retention skill checks, 4-channel export packs for YT Shorts / IG Reels / Threads / X, and CSV/JSON analytics feedback) paired with a key-free hosted Live Demo.
+**Goal:** A local-first short-form **Content Creator & Management Studio** with human editorial gates, a captions-only FFmpeg demo after the tested XTTS-v2 NO-GO, and planned YouTube Shorts, Instagram Reels, Threads, X, and Blog export packs with retention feedback.
 
 ## Hard Public-Repo & Privacy Rules
 - **Public repository hygiene:** NEVER commit employer code, customer data, private audio/WAV voice samples, private analytics exports, or API keys/tokens. Keep `.env*`, `*.local.*`, `media/voice_samples/`, and `data/private_analytics/` gitignored.

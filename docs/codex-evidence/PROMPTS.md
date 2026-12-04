@@ -47,5 +47,42 @@ Tracks every goal prompt, spec prompt, and review prompt across `ContentStudio`,
 
 | Role | Prompt | Model and effort | Result |
 |---|---|---|---|
-| Coordinator | Start the next unfinished spec. Define the rubric, storyboard compiler, and mandatory human gates. | Codex Desktop. Exact model and effort labels unverified. High requested for planning. | [Draft](../../specs/SPEC-002-storyboard-and-hook-gates.md) awaits owner approval. [Session digest](sessions/2026-12-04-SPEC-002-plan-coordinator.md) |
-| Coordinator | Revise SPEC-002 after the pre-approval architecture check. | Codex Desktop. Exact model and effort labels unverified. High requested for planning. | [Revised draft](../../specs/SPEC-002-storyboard-and-hook-gates.md) awaits owner approval. [Session digest](sessions/2026-12-04-SPEC-002-plan-revision-coordinator.md) |
+| Coordinator | Define the rubric, storyboard compiler, and mandatory human gates. | `gpt-6.2-sol` / `xhigh` recorded in the local rollout. `high` requested. | Initial draft · [session digest](sessions/2026-12-04-SPEC-002-plan-coordinator.md) |
+| Coordinator | Revise SPEC-002 after the pre-approval architecture check. | `gpt-6.2-sol` / `xhigh` recorded in the local rollout. `high` requested. | [Approved revision](../../specs/SPEC-002-storyboard-and-hook-gates.md) · [session digest](sessions/2026-12-04-SPEC-002-plan-revision-coordinator.md) |
+
+The revised plan was presented at `2026-12-04T09:23:47+05:30`. The owner approved it with “start” at `2026-12-04T09:40:00+05:30`. The matching user event in the local Codex rollout was recorded at `2026-12-04T09:40:00.467+05:30`. [Plan revision digest](sessions/2026-12-04-SPEC-002-plan-revision-coordinator.md)
+
+## SPEC-002 · Build, test, review, and documentation (4 December 2026)
+
+Model and effort come from each run's local Codex rollout where verified.
+
+| Run (IST) | Role | Prompt summary | Model and effort | Result |
+|---|---|---|---|---|
+| 09:41:03 | Worker | Build the deterministic compiler and authored demo fixture test-first. | `gpt-6.2-sol` / `high` | `e12123d` · [digest](sessions/2026-12-04-SPEC-002-compiler-worker.md) |
+| 09:43:41 | Worker | Build durable editorial gates, approval receipts, and loopback routes. | `gpt-6.2-sol` / `high` | `f5fba8f` · [digest](sessions/2026-12-04-SPEC-002-service-worker.md) |
+| 09:50:02 | Reviewer | Verify compiler behavior against the approved spec. | `gpt-6.2-sol` / `high` | PASS · `e12123d` · [digest](sessions/2026-12-04-SPEC-002-compiler-first-spec-reviewer.md) |
+| 09:50:12 | Reviewer | Check compiler bounds and the fixture against repository standards. | `gpt-6.2-sol` / `high` | FAIL · `e12123d` · [digest](sessions/2026-12-04-SPEC-002-compiler-first-standards-reviewer.md) |
+| 09:51:58 | Worker | Tighten compiler bounds and add regression cases. | `gpt-6.2-sol` / `high` | `e711326` · [digest](sessions/2026-12-04-SPEC-002-compiler-fix1-worker.md) |
+| 09:54:30 | Reviewer | Recheck compiler behavior after the bounds fix. | `gpt-6.2-sol` / `high` | PASS · `e711326` · [digest](sessions/2026-12-04-SPEC-002-compiler-final-spec-reviewer.md) |
+| 09:54:39 | Reviewer | Recheck compiler standards and the full suite. | `gpt-6.2-sol` / `high` | PASS · `e711326` · [digest](sessions/2026-12-04-SPEC-002-compiler-final-standards-reviewer.md) |
+| 09:56:50 | Coordinator | Verify the compiler merge on main. | `gpt-6.2-sol` / `xhigh` | `5381367` · [digest](sessions/2026-12-04-SPEC-002-compiler-integration-coordinator.md) |
+| 09:57:50 | Worker | Build the approval-bound preview and run provisional media checks. | `gpt-6.2-sol` / `high` | Interrupted · [digest](sessions/2026-12-04-SPEC-002-preview-interrupted-worker.md) |
+| 09:58:50 | Reviewer | Exercise the gate and approval contract over HTTP and after restart. | `gpt-6.2-sol` / `high` | FAIL · `f5fba8f` · [digest](sessions/2026-12-04-SPEC-002-service-first-spec-reviewer.md) |
+| 09:58:59 | Reviewer | Review the original service implementation against repository standards. | `gpt-6.2-sol` / `high` | FAIL · `f5fba8f` · [digest](sessions/2026-12-04-SPEC-002-service-first-standards-reviewer.md) |
+| 10:01:32 | Worker | Fix the state and approval regressions from the first review. | `gpt-6.2-sol` / `high` | `b3f10f4` · [digest](sessions/2026-12-04-SPEC-002-service-fix1-worker.md) |
+| 10:07:10 | Reviewer | Recheck approval semantics with two independent tasks. | `gpt-6.2-sol` / `high` | PASS · `b3f10f4` · [digest](sessions/2026-12-04-SPEC-002-service-round1-spec-reviewer.md) |
+| 10:07:19 | Reviewer | Recheck service standards and reproduce the Windows path alias issue. | `gpt-6.2-sol` / `high` | FAIL · `b3f10f4` · [digest](sessions/2026-12-04-SPEC-002-service-round1-standards-reviewer.md) |
+| 10:09:22 | Worker | Reproduce Windows path alias cases and preserve the fix. | `gpt-6.2-sol` / `high` | Interrupted · [digest](sessions/2026-12-04-SPEC-002-service-fix2-interrupted-worker.md) |
+| 13:14:10 | Coordinator | Recover and rerun the Windows path alias fix. | `gpt-6.2-sol` / `xhigh` | `2af40cb` · [digest](sessions/2026-12-04-SPEC-002-service-fix2-recovery.md) |
+| 13:17:33 | Reviewer | Verify both review axes for the service and its privacy boundary. | `gpt-6.2-sol` / `high` | PASS · `2af40cb` · [digest](sessions/2026-12-04-SPEC-002-service-final-review.md) |
+| 13:18:30 | Coordinator | Verify the service merge on main. | `gpt-6.2-sol` / `xhigh` | `92667d4` · [digest](sessions/2026-12-04-SPEC-002-service-main-integration.md) |
+| 13:19:33 | Coordinator | Recover the preview patch and retest against the merged service. | `gpt-6.2-sol` / `xhigh` | `77fa565` · [digest](sessions/2026-12-04-SPEC-002-preview-recovery.md) |
+| 13:22:20 | Reviewer | Verify preview binding and decoded media. Reproduce sidecar binding failures. | `gpt-6.2-sol` / `high` | FAIL · `77fa565` · [digest](sessions/2026-12-04-SPEC-002-preview-first-review.md) |
+| 13:25:22 | Worker | Add provenance regressions and fix the preview binding. | `gpt-6.2-sol` / `medium` | `3f11632` · [digest](sessions/2026-12-04-SPEC-002-preview-fix1-worker.md) |
+| 13:28:24 | Reviewer | Verify both review axes and decode three checkpoints in a fresh render. | `gpt-6.2-sol` / `high` | PASS · `3f11632` · [digest](sessions/2026-12-04-SPEC-002-preview-final-review.md) |
+| 13:29:52 | Coordinator | Verify the preview merge and render from the approved loopback revision. | `gpt-6.2-sol` / `xhigh` | `db1ad81` · [digest](sessions/2026-12-04-SPEC-002-preview-main-integration.md) |
+| 13:42:09 | Worker | Build regression-tested rollout attribution and public field sanitization. | `gpt-6.2-sol` / `medium` | `8898eca` · [digest](sessions/2026-12-04-SPEC-002-evidence-worker.md) |
+| 13:46:21 | Reviewer | Independently verify both review axes for the exporter. | `gpt-6.2-sol` / `high` | PASS · `8898eca` · [digest](sessions/2026-12-04-SPEC-002-evidence-first-review.md) |
+| 13:47:45 | Coordinator | Verify the evidence exporter merge on main. | `gpt-6.2-sol` / `xhigh` | `9339535` · [digest](sessions/2026-12-04-SPEC-002-evidence-main-integration.md) |
+| 13:47:47 | Coordinator | Backfill interrupted runs from local rollout metadata and verify owner approval. | `gpt-6.2-sol` / `xhigh` | `abc6c0d` · [digest](sessions/2026-12-04-SPEC-002-evidence-rollout-backfill.md) |
+| 13:48:43 | Worker | Sync the completion docs and regenerate the public timeline. | `gpt-6.2-sol` / `low` | [digest](sessions/2026-12-04-SPEC-002-doc-sync-worker.md) |

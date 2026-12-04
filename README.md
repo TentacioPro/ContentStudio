@@ -1,6 +1,6 @@
 # ContentStudio
 
-**Local-first AI Content Creator & Management Studio** — built solo across all 8 OpenAI Codex lifecycle stages for the **GeeksforGeeks × OpenAI Build with Codex** 1-Month Challenge (`2026-11-21` → `2026-12-21`).
+**Local-first AI Content Creator & Management Studio** for the **GeeksforGeeks × OpenAI Build with Codex** 1-Month Challenge (`2026-11-21` → `2026-12-21`).
 
 ## Key Links (Submission Pack)
 - **Codex Evidence Pack:** [`docs/codex-evidence/README.md`](docs/codex-evidence/README.md)
@@ -11,7 +11,21 @@
 
 ## Current Milestone
 
-SPEC-001 verified a captions-only FFmpeg fallback for the key-free demo. The XTTS-v2 hardware run exceeded the strict 3.8 GB whole-device VRAM limit. [Spike measurements](docs/codex-evidence/SPEC-001-spike.md) · [Render and fallback commands](remotion/spec001/README.md)
+SPEC-001 verified the captions-only FFmpeg fallback. The XTTS-v2 hardware run exceeded the strict 3.8 GB whole-device VRAM limit. [Spike measurements](docs/codex-evidence/SPEC-001-spike.md) · [Render and fallback commands](remotion/spec001/README.md)
+
+SPEC-002 is complete. The local service records human hook selection and storyboard approval, compiles a deterministic storyboard, and issues a receipt for the approved revision. The FFmpeg command renders the matching captions-only demo from that receipt. [SPEC-002](specs/SPEC-002-storyboard-and-hook-gates.md) · [Verification evidence](docs/codex-evidence/STAGE_SCORECARD.md)
+
+Start the loopback API.
+
+```powershell
+python -m contentstudio.api --db contentstudio.local.sqlite3
+```
+
+After approving the demo task, render it using the API's database and the approved task ID. Replace the angle-bracketed placeholders with your database path, task ID, and MP4 output path.
+
+```text
+python -m scripts.spec002_demo --db <approved database> --task-id <id> --output <mp4>
+```
 
 ## Planned Architecture (MVP)
 1. **Trend, Niche & *Hooked* Trigger Gate:** Skill-guided ideation + human selection (blocks generic AI slop).

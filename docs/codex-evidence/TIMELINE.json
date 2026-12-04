@@ -1,61 +1,294 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T09:22:34+05:30",
+  "generated_at": "2026-12-04T13:50:46+05:30",
   "project_filter": "contentstudio",
   "summary": {
-    "session_count": 2,
-    "total_active_minutes": 2,
-    "commit_count": 14,
+    "session_count": 7,
+    "total_active_minutes": 222,
+    "commit_count": 40,
     "models": {
-      "gpt-6.2-sol": 2
+      "gpt-6.2-sol": 19
     },
     "efforts": {
-      "high": 2
+      "xhigh": 9,
+      "high": 7,
+      "medium": 2,
+      "low": 1
     }
   },
   "sessions": [
     {
-      "session_id": "session-ffb098286796",
+      "session_id": "session-0123f0065f0a",
       "cwd": "ContentStudio",
-      "start": "2026-12-03T21:06:34.532000+05:30",
-      "end": "2026-12-03T21:07:07.412000+05:30",
-      "active_minutes": 1,
+      "start": "2026-12-03T20:56:32.508000+05:30",
+      "end": "2026-12-04T13:50:18.751000+05:30",
+      "active_minutes": 152,
       "models": {
-        "gpt-6.2-sol": 1
+        "gpt-6.2-sol": 9
       },
       "efforts": {
-        "high": 1
+        "xhigh": 9
       },
-      "tool_calls": 7,
+      "tool_calls": 408,
       "tokens": {
-        "input": 179283,
-        "cached_input": 148992,
-        "output": 843
+        "input": 72895859,
+        "cached_input": 71760640,
+        "output": 185553
       },
       "prompts_preview": []
     },
     {
-      "session_id": "session-431052fd89bd",
+      "session_id": "session-070510802294",
       "cwd": "ContentStudio",
-      "start": "2026-12-03T21:06:34.450000+05:30",
-      "end": "2026-12-03T21:07:25.543000+05:30",
-      "active_minutes": 1,
+      "start": "2026-12-03T21:07:35.713000+05:30",
+      "end": "2026-12-03T21:39:23.745000+05:30",
+      "active_minutes": 32,
+      "models": {
+        "gpt-6.2-sol": 3
+      },
+      "efforts": {
+        "high": 3
+      },
+      "tool_calls": 190,
+      "tokens": {
+        "input": 21285166,
+        "cached_input": 21151488,
+        "output": 62693
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-1a42936a7755",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:07:42.556000+05:30",
+      "end": "2026-12-03T21:30:16.077000+05:30",
+      "active_minutes": 23,
+      "models": {
+        "gpt-6.2-sol": 3
+      },
+      "efforts": {
+        "high": 3
+      },
+      "tool_calls": 74,
+      "tokens": {
+        "input": 5425392,
+        "cached_input": 5368320,
+        "output": 31105
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-423d6adae8c0",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T13:19:43.858000+05:30",
+      "end": "2026-12-04T13:22:17.485000+05:30",
+      "active_minutes": 3,
       "models": {
         "gpt-6.2-sol": 1
       },
       "efforts": {
         "high": 1
       },
-      "tool_calls": 8,
+      "tool_calls": 16,
       "tokens": {
-        "input": 239525,
-        "cached_input": 196736,
-        "output": 1046
+        "input": 961753,
+        "cached_input": 923776,
+        "output": 4594
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-546a3029c5b7",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T13:22:30.946000+05:30",
+      "end": "2026-12-04T13:25:12.648000+05:30",
+      "active_minutes": 3,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "medium": 1
+      },
+      "tool_calls": 30,
+      "tokens": {
+        "input": 1649729,
+        "cached_input": 1603712,
+        "output": 4477
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-97432de3563c",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T13:31:33.020000+05:30",
+      "end": "2026-12-04T13:38:44.101000+05:30",
+      "active_minutes": 7,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "medium": 1
+      },
+      "tool_calls": 31,
+      "tokens": {
+        "input": 1967539,
+        "cached_input": 1873408,
+        "output": 14659
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-cdfc32492520",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T13:48:43.856000+05:30",
+      "end": "2026-12-04T13:50:39.938000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "low": 1
+      },
+      "tool_calls": 11,
+      "tokens": {
+        "input": 429811,
+        "cached_input": 393216,
+        "output": 3835
       },
       "prompts_preview": []
     }
   ],
   "commits": [
+    {
+      "sha": "4f68fe9b",
+      "ts": "2026-12-04T13:47:47+05:30",
+      "subject": "docs(evidence): record SPEC-002 evidence-rollout-backfill"
+    },
+    {
+      "sha": "abc6c0da",
+      "ts": "2026-12-04T13:47:47+05:30",
+      "subject": "docs(evidence): backfill SPEC-002 rollout digests"
+    },
+    {
+      "sha": "fa476560",
+      "ts": "2026-12-04T13:47:46+05:30",
+      "subject": "docs(evidence): record SPEC-002 evidence-main-integration"
+    },
+    {
+      "sha": "9339535b",
+      "ts": "2026-12-04T13:46:22+05:30",
+      "subject": "merge: integrate reviewed SPEC-002 evidence exporter"
+    },
+    {
+      "sha": "5bc1179b",
+      "ts": "2026-12-04T13:46:22+05:30",
+      "subject": "docs(evidence): record SPEC-002 evidence-first-review"
+    },
+    {
+      "sha": "353a26c4",
+      "ts": "2026-12-04T13:42:09+05:30",
+      "subject": "docs(evidence): record SPEC-002 evidence-worker"
+    },
+    {
+      "sha": "8898ecad",
+      "ts": "2026-12-04T13:38:33+05:30",
+      "subject": "Match ContentStudio rollouts using confirmed shell execution"
+    },
+    {
+      "sha": "bc8dc4d3",
+      "ts": "2026-12-04T13:29:53+05:30",
+      "subject": "docs(evidence): record SPEC-002 preview-main-integration"
+    },
+    {
+      "sha": "db1ad81a",
+      "ts": "2026-12-04T13:28:25+05:30",
+      "subject": "merge: integrate reviewed SPEC-002 demo preview"
+    },
+    {
+      "sha": "f552d318",
+      "ts": "2026-12-04T13:28:24+05:30",
+      "subject": "docs(evidence): record SPEC-002 preview-final-review"
+    },
+    {
+      "sha": "957c7bc0",
+      "ts": "2026-12-04T13:25:22+05:30",
+      "subject": "docs(evidence): record SPEC-002 preview-fix1-worker"
+    },
+    {
+      "sha": "3f116325",
+      "ts": "2026-12-04T13:25:04+05:30",
+      "subject": "SPEC-002(preview): require canonical demo approval for media binding"
+    },
+    {
+      "sha": "de31e96c",
+      "ts": "2026-12-04T13:22:20+05:30",
+      "subject": "docs(evidence): record SPEC-002 preview-first-review"
+    },
+    {
+      "sha": "c6a3da05",
+      "ts": "2026-12-04T13:19:33+05:30",
+      "subject": "docs(evidence): record SPEC-002 preview-recovery"
+    },
+    {
+      "sha": "77fa5650",
+      "ts": "2026-12-04T13:19:33+05:30",
+      "subject": "SPEC-002(preview): render and bind the approved demo clip"
+    },
+    {
+      "sha": "b0694ffa",
+      "ts": "2026-12-04T13:18:30+05:30",
+      "subject": "docs(evidence): record SPEC-002 service-main-integration"
+    },
+    {
+      "sha": "92667d48",
+      "ts": "2026-12-04T13:17:33+05:30",
+      "subject": "merge: integrate reviewed SPEC-002 approval service"
+    },
+    {
+      "sha": "9b76599b",
+      "ts": "2026-12-04T13:17:33+05:30",
+      "subject": "docs(evidence): record SPEC-002 service-final-review"
+    },
+    {
+      "sha": "3e150ce5",
+      "ts": "2026-12-04T13:14:10+05:30",
+      "subject": "docs(evidence): record SPEC-002 service-fix2-recovery"
+    },
+    {
+      "sha": "2af40cbf",
+      "ts": "2026-12-04T13:14:10+05:30",
+      "subject": "SPEC-002(service): reject Windows database path aliases"
+    },
+    {
+      "sha": "b3f10f48",
+      "ts": "2026-12-04T10:06:46+05:30",
+      "subject": "SPEC-002(service): guard checkout data and verify the demo over HTTP"
+    },
+    {
+      "sha": "f5fba8ff",
+      "ts": "2026-12-04T09:58:23+05:30",
+      "subject": "SPEC-002(service): persist editorial gates and approvals"
+    },
+    {
+      "sha": "5381367f",
+      "ts": "2026-12-04T09:56:50+05:30",
+      "subject": "merge: integrate reviewed SPEC-002 storyboard compiler"
+    },
+    {
+      "sha": "e7113269",
+      "ts": "2026-12-04T09:54:04+05:30",
+      "subject": "SPEC-002(compiler): cover rubric and validation boundaries"
+    },
+    {
+      "sha": "e12123d4",
+      "ts": "2026-12-04T09:49:39+05:30",
+      "subject": "SPEC-002(compiler): validate and compile sourced storyboards"
+    },
+    {
+      "sha": "066f9404",
+      "ts": "2026-12-04T09:23:26+05:30",
+      "subject": "docs(plan): revise SPEC-002 demo and approval handoff"
+    },
     {
       "sha": "f49bd0b0",
       "ts": "2026-12-04T08:49:50+05:30",
