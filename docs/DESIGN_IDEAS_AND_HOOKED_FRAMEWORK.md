@@ -13,10 +13,10 @@ Generic AI content generators fail because they jump straight from 1 prompt to f
      - *Hooked Loop Strength* (see Section 2)
      - *Creator's Personal Take* (requires a 1-line human angle/contrarian opinion before proceeding).
 2. **Gate 2 — Script & Storyboard Beat Approval (Pre-Render):**
-   - Reorder, trim, or rewrite beats (`0–3s Hook`, `3–15s Setup/Tension`, `15–35s Payoff/Proof`, `35–45s Loop/CTA`) *before* spending GPU time on `XTTS-v2` + `Remotion`.
+   - Reorder, trim, or rewrite setup, payoff, and closing beats before binding a preview to the approved receipt. The opening hook lasts one to three seconds and the whole story lasts 30–45 seconds.
    - Changing a core source claim **invalidates stale approval** so unreviewed text never ships.
 3. **Gate 3 — Pre-Publish & QA Check (Post-Render):**
-   - Deterministic QA verifies resolution (`1080×1920`), duration (`15–60s`), loudness (`-16 LUFS`), non-silent audio, and caption sync before human signs off on the 4-channel bundle.
+   - Deterministic QA verifies resolution (`1080×1920`), duration (`30–45s`), loudness (`-16 LUFS`), non-silent audio, and caption sync before the creator signs off on the exact media for the five-channel bundle.
 
 ---
 
@@ -38,11 +38,13 @@ Keep three distinct scopes so context never pollutes across projects:
 
 ---
 
-## 4. 4-Channel Output & Real Analytics Feedback Loop
-One approved storyboard exports **4 native channel packages** (all derived from the same verified source claims):
+## 4. Five-channel output and analytics feedback
+One approved storyboard and matching approved preview supply five packages from the same reviewed source claims.
+
 - **YouTube Shorts:** `.mp4` (`1080×1920`) + `<60`-char high-retention title + description + pinned comment + tags.
 - **Instagram Reels:** `.mp4` + 2-line hook caption + save/share CTA + clean hashtags.
 - **Threads:** Conversational 1–3 post micro-thread with the contrarian takeaway + question prompt.
 - **X (Twitter):** Crisp punchy post or 3-tweet breakdown with concrete proof/metric/screenshot slot.
+- **Blog:** BlogKit-based long-form draft with SEO/AEO/GEO checks and `llms.txt` in SPEC-003.
 
-**Closing the Loop (`CSV/JSON Import`):** Import real YouTube Studio / IG Insights exports (`viewed vs. swiped away %`, `3-second retention`, `avg % viewed`, `likes/saves`) → correlate with the `hook_type` & `*Hooked* trigger` used → surface **Top Winning Patterns vs. Drop-Off Patterns** for the next ideation run.
+**Closing the loop through CSV/JSON import.** Import real YouTube Studio / IG Insights exports (`viewed vs. swiped away %`, `3-second retention`, `avg % viewed`, `likes/saves`) → correlate with the `hook_type` & `*Hooked* trigger` used → surface **Top Winning Patterns vs. Drop-Off Patterns** for the next ideation run.

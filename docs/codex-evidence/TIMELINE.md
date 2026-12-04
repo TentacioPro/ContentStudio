@@ -1,7 +1,7 @@
 # Codex Evidence Timeline
 
-- **Generated:** `2026-12-04T08:48:59+05:30`
-- **Sessions matched:** `2` · **Active minutes:** `2` · **Commits:** `13`
+- **Generated:** `2026-12-04T09:22:34+05:30`
+- **Sessions matched:** `2` · **Active minutes:** `2` · **Commits:** `14`
 - **Models:** `{"gpt-6.2-sol": 2}` · **Reasoning efforts:** `{"high": 2}`
 
 ## Sessions
@@ -13,6 +13,7 @@
 
 ## Git Commits
 
+- `f49bd0b0` (2026-12-04T08:49) — docs(plan): draft SPEC-002 storyboard and human gates
 - `08e9808b` (2026-12-04T08:06) — docs(evidence): record SPEC-001 spike and review results
 - `5bbcb6dc` (2026-12-04T08:03) — merge: integrate reviewed SPEC-001 voice spike
 - `a25091ba` (2026-12-03T21:39) — SPEC-001(voice): run CLI gate tests with pytest alone

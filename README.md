@@ -16,7 +16,7 @@ SPEC-001 verified a captions-only FFmpeg fallback for the key-free demo. The XTT
 ## Planned Architecture (MVP)
 1. **Trend, Niche & *Hooked* Trigger Gate:** Skill-guided ideation + human selection (blocks generic AI slop).
 2. **Script & Storyboard Compiler:** Deterministic length, hook, and beat validation.
-3. **Local Voice & Video Engine (`RTX 3050 4 GB`):** English `XTTS-v2` voice cloning + `FFmpeg` SFX mix + `faster-whisper` word timestamps + `Remotion` `1080×1920` render + automated QA validator.
+3. **Captions-only demo preview:** Pre-render the approved fixture with FFmpeg, generated audio, and automated media QA. Match the clip to the storyboard and its source snapshot before preview and export.
 4. **Social and Blog Packager & Analytics Loop** — Export YouTube Shorts, Instagram Reels, Threads, X, and a BlogKit-based Blog pack. Ingest YouTube Studio and Instagram Insights data to feed winning retention hooks back into ideation.
 5. **Key-Free Live Demo Mode:** Lets reviewers test the entire ideation → *Hooked* critique → storyboard → export packs → analytics optimization loop in the browser with zero paid API keys or GPU required.
 

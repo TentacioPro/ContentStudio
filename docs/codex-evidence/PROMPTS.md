@@ -48,3 +48,4 @@ Tracks every goal prompt, spec prompt, and review prompt across `ContentStudio`,
 | Role | Prompt | Model and effort | Result |
 |---|---|---|---|
 | Coordinator | Start the next unfinished spec. Define the rubric, storyboard compiler, and mandatory human gates. | Codex Desktop. Exact model and effort labels unverified. High requested for planning. | [Draft](../../specs/SPEC-002-storyboard-and-hook-gates.md) awaits owner approval. [Session digest](sessions/2026-12-04-SPEC-002-plan-coordinator.md) |
+| Coordinator | Revise SPEC-002 after the pre-approval architecture check. | Codex Desktop. Exact model and effort labels unverified. High requested for planning. | [Revised draft](../../specs/SPEC-002-storyboard-and-hook-gates.md) awaits owner approval. [Session digest](sessions/2026-12-04-SPEC-002-plan-revision-coordinator.md) |
