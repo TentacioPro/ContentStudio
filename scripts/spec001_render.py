@@ -131,7 +131,7 @@ def qa(path, captions):
     }
 
 
-def make_fixture(directory):
+def make_synthetic_bed(directory, seconds):
     bed = directory / "synthetic-bed.wav"
     tones = (
         "0.065*sin(2*PI*110*t)*(0.75+0.25*sin(2*PI*0.35*t))"
@@ -139,9 +139,14 @@ def make_fixture(directory):
     )
     ffmpeg(
         "-f", "lavfi", "-i", f"aevalsrc={tones}:s=48000",
-        "-af", "afade=t=in:d=0.2,afade=t=out:st=35.6:d=0.4",
-        "-t", FALLBACK_SECONDS, "-c:a", "pcm_s24le", bed,
+        "-af", f"afade=t=in:d=0.2,afade=t=out:st={seconds - 0.4}:d=0.4",
+        "-t", seconds, "-c:a", "pcm_s24le", bed,
     )
+    return bed
+
+
+def make_fixture(directory):
+    bed = make_synthetic_bed(directory, FALLBACK_SECONDS)
     words = []
     for row, line in enumerate((TEMPLATE / "fallback.txt").read_text(encoding="utf-8").splitlines()):
         for column, token in enumerate(line.split()):
@@ -153,7 +158,7 @@ def make_fixture(directory):
 
 
 def mix(source, directory, seconds):
-    mixed, normalized = directory / "mixed.wav", directory / "normalized.wav"
+    mixed = directory / "mixed.wav"
     cue_ms = round(CUE_SECONDS * 1000)
     ffmpeg(
         "-i", source,
@@ -164,13 +169,17 @@ def mix(source, directory, seconds):
         f"adelay={cue_ms}:all=1[cue];[base][cue]amix=inputs=2:normalize=0[audio]",
         "-map", "[audio]", "-t", f"{seconds:.9f}", "-c:a", "pcm_f32le", mixed,
     )
-    measured = loudness(mixed)
+    return normalize_audio(mixed, directory / "normalized.wav")
+
+
+def normalize_audio(source, normalized):
+    measured = loudness(source)
     filters = (
         f"{LOUDNORM}:measured_I={measured['input_i']}:measured_TP={measured['input_tp']}:"
         f"measured_LRA={measured['input_lra']}:measured_thresh={measured['input_thresh']}:"
         f"offset={measured['target_offset']}:linear=true"
     )
-    ffmpeg("-i", mixed, "-map", "0:a:0", "-af", filters, "-ar", "48000",
+    ffmpeg("-i", source, "-map", "0:a:0", "-af", filters, "-ar", "48000",
            "-c:a", "pcm_s24le", normalized)
     return normalized
 
