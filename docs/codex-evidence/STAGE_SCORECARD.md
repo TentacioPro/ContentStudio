@@ -2,11 +2,11 @@
 
 | Stage | Status | Primary Evidence / Files | Codex Capabilities & Surfaces | Model & Effort Used |
 |---|---|---|---|---|
-| **1. Understand** | `in_progress` | `AGENTS.md`, `docs/codex-evidence/`, `[local path]`, `scripts/codex_evidence.py` | Skills discovery (`skills.sh`), codebase/hardware audit (`RTX 3050 4 GB`), evidence-pipeline setup | `high` (framing, privacy & scope cut) |
-| **2. Plan** | `in_progress` | [SPEC-001](../../specs/SPEC-001-voice-and-render-spike.md) and [planning digest](sessions/2026-12-03-SPEC-001-plan-coordinator.md). Owner approval pending. | Codex Desktop, repo skills, canonical SHA-256 | High requested. Effective setting unverified. |
-| **3. Build** | `pending` | `src/`, `remotion/`, `scripts/` | Worktrees, `.agents/skills/`, Codex Desktop/CLI | `medium` / `low` |
-| **4. Test** | `pending` | `tests/`, `scripts/gate.py` | `test-driven-development`, `webapp-testing`, Playwright traces | `medium` / `high` |
-| **5. Review** | `pending` | GitHub PRs with `@codex review` | `code-review`, `@codex review`, fresh-context diff + screenshot QA | `high` |
-| **6. Document** | `pending` | `README.md`, `docs/codex-evidence/` | `codex_evidence.py`, sanitized session digests | `low` / `medium` |
+| **1. Understand** | `in_progress` | [SPEC-001 hardware decision](SPEC-001-spike.md) and `CONTEXT.md` | Scoped hardware feasibility evidence, local GPU benchmark | `high` on the hardware worker |
+| **2. Plan** | `in_progress` | [SPEC-001](../../specs/SPEC-001-voice-and-render-spike.md). Scope approved, SPEC-002 next. | Codex Desktop, repository skills, canonical SHA-256, owner approval | High requested for SPEC-001 planning |
+| **3. Build** | `in_progress` | `scripts/spec001_voice.py`, `scripts/spec001_render.py`, `remotion/spec001/` | Two isolated worktrees on D:, native Codex Desktop workers, test-first work | `high` for audio and render invariants |
+| **4. Test** | `in_progress` | [SPEC-001 spike](SPEC-001-spike.md). 64 tests on `main` plus real CUDA, CPU caption, Remotion and FFmpeg checks. | Targeted red/green tests and encoded media checks | `high` for local pipeline validation |
+| **5. Review** | `in_progress` | [SPEC-001 review and merge evidence](SPEC-001-spike.md) | Fresh Standards and Spec reviews, targeted mutation tests, local merge gates | `high` |
+| **6. Document** | `in_progress` | [Spike report](SPEC-001-spike.md), [session digests](sessions/), [prompt log](PROMPTS.md) | Evidence exporter and sanitized run digests | Worker and review effort recorded per digest |
 | **7. Ship** | `pending` | Live URL + tagged release | Live smoke check (key-free), clear setup instructions | `medium` |
 | **8. Automate** | `pending` | `.github/workflows/ci.yml`, scheduled checks | GitHub Actions, scheduled fixture & evidence verification | `low` / `medium` |

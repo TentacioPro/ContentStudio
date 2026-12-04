@@ -1,16 +1,111 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T21:00:27+05:30",
+  "generated_at": "2026-12-04T08:06:02+05:30",
   "project_filter": "contentstudio",
   "summary": {
-    "session_count": 0,
-    "total_active_minutes": 0,
-    "commit_count": 2,
-    "models": {},
-    "efforts": {}
+    "session_count": 2,
+    "total_active_minutes": 2,
+    "commit_count": 12,
+    "models": {
+      "gpt-6.2-sol": 2
+    },
+    "efforts": {
+      "high": 2
+    }
   },
-  "sessions": [],
+  "sessions": [
+    {
+      "session_id": "session-ffb098286796",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:06:34.532000+05:30",
+      "end": "2026-12-03T21:07:07.412000+05:30",
+      "active_minutes": 1,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 7,
+      "tokens": {
+        "input": 179283,
+        "cached_input": 148992,
+        "output": 843
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-431052fd89bd",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:06:34.450000+05:30",
+      "end": "2026-12-03T21:07:25.543000+05:30",
+      "active_minutes": 1,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 8,
+      "tokens": {
+        "input": 239525,
+        "cached_input": 196736,
+        "output": 1046
+      },
+      "prompts_preview": []
+    }
+  ],
   "commits": [
+    {
+      "sha": "5bbcb6dc",
+      "ts": "2026-12-04T08:03:23+05:30",
+      "subject": "merge: integrate reviewed SPEC-001 voice spike"
+    },
+    {
+      "sha": "a25091ba",
+      "ts": "2026-12-03T21:39:14+05:30",
+      "subject": "SPEC-001(voice): run CLI gate tests with pytest alone"
+    },
+    {
+      "sha": "0a5e352c",
+      "ts": "2026-12-03T21:35:02+05:30",
+      "subject": "SPEC-001(voice): cover CLI validation gates"
+    },
+    {
+      "sha": "45e4c53e",
+      "ts": "2026-12-03T21:32:18+05:30",
+      "subject": "merge: integrate reviewed SPEC-001 render spike"
+    },
+    {
+      "sha": "3235171b",
+      "ts": "2026-12-03T21:30:06+05:30",
+      "subject": "SPEC-001(render): test equal-duration caption collisions"
+    },
+    {
+      "sha": "f8255656",
+      "ts": "2026-12-03T21:29:19+05:30",
+      "subject": "SPEC-001(voice): add local voice and timestamp spike"
+    },
+    {
+      "sha": "f27ecb71",
+      "ts": "2026-12-03T21:24:04+05:30",
+      "subject": "SPEC-001(render): preserve captions between video frames"
+    },
+    {
+      "sha": "f74dcfa2",
+      "ts": "2026-12-03T21:15:47+05:30",
+      "subject": "SPEC-001(render): verify vertical clips and captions fallback"
+    },
+    {
+      "sha": "86cdd75c",
+      "ts": "2026-12-03T21:05:35+05:30",
+      "subject": "chore(evidence): keep raw Codex worker logs local"
+    },
+    {
+      "sha": "fd580941",
+      "ts": "2026-12-03T21:01:10+05:30",
+      "subject": "docs(plan): define SPEC-001 voice and render spike"
+    },
     {
       "sha": "c55eab9f",
       "ts": "2026-11-26T17:38:23+05:30",

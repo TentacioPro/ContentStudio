@@ -9,12 +9,16 @@
 - **Session Timeline & Model Discipline:** [`docs/codex-evidence/TIMELINE.md`](docs/codex-evidence/TIMELINE.md)
 - **Live URL / Release:** *(TBD at Ship stage — Step `SPEC-006`)*
 
+## Current Milestone
+
+SPEC-001 verified a captions-only FFmpeg fallback for the key-free demo. The XTTS-v2 hardware run exceeded the strict 3.8 GB whole-device VRAM limit. [Spike measurements](docs/codex-evidence/SPEC-001-spike.md) · [Render and fallback commands](remotion/spec001/README.md)
+
 ## Planned Architecture (MVP)
 1. **Trend, Niche & *Hooked* Trigger Gate:** Skill-guided ideation + human selection (blocks generic AI slop).
 2. **Script & Storyboard Compiler:** Deterministic length, hook, and beat validation.
 3. **Local Voice & Video Engine (`RTX 3050 4 GB`):** English `XTTS-v2` voice cloning + `FFmpeg` SFX mix + `faster-whisper` word timestamps + `Remotion` `1080×1920` render + automated QA validator.
-4. **4-Channel Packager & Analytics Loop:** Exports YouTube Shorts, Instagram Reels, Threads, and X bundles, and ingests real YT/IG CSV exports to feed winning retention hooks back into Stage 1.
-5. **Key-Free Live Demo Mode:** Lets reviewers test the entire ideation → *Hooked* critique → storyboard → 4-channel pack → analytics optimization loop in the browser with zero paid API keys or GPU required.
+4. **Social and Blog Packager & Analytics Loop** — Export YouTube Shorts, Instagram Reels, Threads, X, and a BlogKit-based Blog pack. Ingest YouTube Studio and Instagram Insights data to feed winning retention hooks back into ideation.
+5. **Key-Free Live Demo Mode:** Lets reviewers test the entire ideation → *Hooked* critique → storyboard → export packs → analytics optimization loop in the browser with zero paid API keys or GPU required.
 
 ## Quick Verification (Current Stage)
 ```powershell

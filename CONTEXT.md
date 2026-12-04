@@ -1,6 +1,6 @@
 # CONTEXT — ContentStudio (`Build with Codex`)
 
-Updated: `2026-12-03` · Repo: `[local path]` · Contest Portal: `https://www.geeksforgeeks.org/build-with-codex-access-code`
+Updated: `2026-12-04` · Repo: `[local path]` · Contest Portal: `https://www.geeksforgeeks.org/build-with-codex-access-code`
 
 ## 1. Challenge & Submission Contract
 - **Event:** GeeksforGeeks × OpenAI **Build with Codex: One-Month Challenge** (`2026-11-21` → `2026-12-21`, solo).
@@ -24,6 +24,8 @@ A **local-first AI Content Creator & Management Studio** for short-form English 
 4. **4-Channel Packager & Real Analytics Feedback Loop:** Exports copy-ready bundles for **YouTube Shorts, Instagram Reels, Threads, and X**, and ingests **real YouTube Studio / IG Insights CSV/JSON exports** into SQLite (`viewed vs. swiped away`, `avg % viewed`, `3s retention`) to feed winning hooks back into Stage 1.
 5. **Key-Free Live Demo Mode:** Deployed Live URL lets any judge run the ideation → *Hooked* critique → storyboard → 4-channel pack → analytics optimization loop with pre-rendered sample shorts (no GPU or paid API keys required).
 
+- **Blog export** adds a fifth pack alongside YouTube Shorts, Instagram Reels, Threads, and X. The owner approved the BlogKit reuse on 3 December 2026. Include it in SPEC-003.
+
 ## 3. Explicit Cuts (Post-Dec 21 — Do NOT Build in MVP)
 - Live 4-platform auto-posting OAuth (`YouTube / Meta / Threads / X` app approvals take weeks).
 - Cloud GPU hosting for `XTTS-v2` / live `Remotion` renders (keep heavy media generation local; keep Live URL fast & deterministic).
@@ -32,7 +34,7 @@ A **local-first AI Content Creator & Management Studio** for short-form English 
 
 ## 4. Calendar & Immediate Next Action
 - **Priority Window `Nov 26–29`:** Complete **Scaler × Wispr Flow (`[local path]`)** R1/R2 first.
-- **Next Step Here (`SPEC-001`):** Review the draft [one-day hardware and render spike](specs/SPEC-001-voice-and-render-spike.md) and confirm scope. After approval, run the spike and record the measured go/no-go. Confirm authorized reference audio before voice synthesis. The key-free demo uses pre-rendered samples.
+- **Next Step Here (`SPEC-002`)** — Draft the storyboard compiler and mandatory human hook gate spec for owner approval. The completed SPEC-001 spike selects the verified captions-only FFmpeg sample for the key-free demo after local XTTS-v2 exceeded its whole-device VRAM cap. [SPEC-001 evidence](docs/codex-evidence/SPEC-001-spike.md)
 
 ## 5. Deep Context Docs
 - [docs/CONTEST_RUBRIC_AND_WORKFLOW.md](docs/CONTEST_RUBRIC_AND_WORKFLOW.md) — Official scoring rubric, 12 `agent-engine` sprint rules, 4-layer gate, and Codex Evidence workflow.
