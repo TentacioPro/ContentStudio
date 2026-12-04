@@ -42,3 +42,9 @@ Tracks every goal prompt, spec prompt, and review prompt across `ContentStudio`,
 | 2026-12-04 08:03 | Reviewer | Checked that the small PCM encoding extraction preserves validation, clipping, rounding and little-endian int16 output. | Codex Desktop subagent. GPT-6 Codex Desktop, exact model label unverified. Effort high. | PASS · [digest](sessions/2026-12-04-SPEC-001-voice-spec-final-reviewer.md) |
 | 2026-12-04 08:03 | Reviewer | Ran independently after the capacity reset. | Codex Desktop subagent. GPT-6 Codex Desktop, exact model label unverified. Effort high. | PASS · [digest](sessions/2026-12-04-SPEC-001-voice-standards-final-reviewer.md) |
 | 2026-12-04 08:04 | Coordinator | Integrated only the independently approved revisions. | Codex Desktop. GPT-6 Codex Desktop, exact model label unverified. Effort unverified. | 5bbcb6d · [digest](sessions/2026-12-04-SPEC-001-integration-coordinator.md) |
+
+## Stage 2 · SPEC-002 planning (2026-12-04)
+
+| Role | Prompt | Model and effort | Result |
+|---|---|---|---|
+| Coordinator | Start the next unfinished spec. Define the rubric, storyboard compiler, and mandatory human gates. | Codex Desktop. Exact model and effort labels unverified. High requested for planning. | [Draft](../../specs/SPEC-002-storyboard-and-hook-gates.md) awaits owner approval. [Session digest](sessions/2026-12-04-SPEC-002-plan-coordinator.md) |

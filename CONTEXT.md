@@ -34,7 +34,7 @@ A **local-first AI Content Creator & Management Studio** for short-form English 
 
 ## 4. Calendar & Immediate Next Action
 - **Priority Window `Nov 26–29`:** Complete **Scaler × Wispr Flow (`[local path]`)** R1/R2 first.
-- **Next Step Here (`SPEC-002`)** — Draft the storyboard compiler and mandatory human hook gate spec for owner approval. The completed SPEC-001 spike selects the verified captions-only FFmpeg sample for the key-free demo after local XTTS-v2 exceeded its whole-device VRAM cap. [SPEC-001 evidence](docs/codex-evidence/SPEC-001-spike.md)
+- **Next Step Here (`SPEC-002`)** — Review and approve the [storyboard compiler and human hook gate](specs/SPEC-002-storyboard-and-hook-gates.md). After approval, build the deterministic rubric and compiler, followed by the two-gate task service. The key-free demo uses the verified SPEC-001 captions-only path. [SPEC-001 evidence](docs/codex-evidence/SPEC-001-spike.md)
 
 ## 5. Deep Context Docs
 - [docs/CONTEST_RUBRIC_AND_WORKFLOW.md](docs/CONTEST_RUBRIC_AND_WORKFLOW.md) — Official scoring rubric, 12 `agent-engine` sprint rules, 4-layer gate, and Codex Evidence workflow.
