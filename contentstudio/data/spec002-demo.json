@@ -1,0 +1,184 @@
+{
+  "fixture_version": "spec002-demo-v1",
+  "ideation": {
+    "topic": "The green test summary",
+    "language": "en",
+    "sources": [
+      {
+        "id": "partial-run",
+        "text": "In the original simulated test run, the first batch prints “12 passed” and a later check fails."
+      },
+      {
+        "id": "run-result",
+        "text": "The simulated command exits with status 1, and the saved result identifies the failed check."
+      }
+    ],
+    "candidates": [
+      {
+        "id": "problem",
+        "text": "Your green test summary can hide a failure.",
+        "hook_type": "problem",
+        "source_ids": [
+          "partial-run"
+        ],
+        "trigger_phrase": "hide a failure",
+        "opening_visual": "Show the green summary over a running check.",
+        "reward_kind": "counterexample",
+        "reward_detail": "Compare the green first batch with the check that fails later.",
+        "investment_kind": "save",
+        "investment_detail": "Save the result checklist for your next test run."
+      },
+      {
+        "id": "contrarian",
+        "text": "A confident summary proves nothing about your tests.",
+        "hook_type": "contrarian",
+        "source_ids": [
+          "partial-run"
+        ],
+        "trigger_phrase": "confident summary",
+        "opening_visual": "Separate the green line from the rest of the output.",
+        "reward_kind": "counterexample",
+        "reward_detail": "A successful first batch can appear before the full command fails.",
+        "investment_kind": "template",
+        "investment_detail": "Record the command, exit status, and failed check in your review notes."
+      },
+      {
+        "id": "proof_first",
+        "text": "One exit code beats a page of reassurance.",
+        "hook_type": "proof_first",
+        "source_ids": [
+          "run-result"
+        ],
+        "trigger_phrase": "exit code",
+        "opening_visual": "Highlight the exit status.",
+        "reward_kind": "proof",
+        "reward_detail": "Show the command exit status and identify the failed check in the saved result.",
+        "investment_kind": "save",
+        "investment_detail": "Keep the command, exit code, and failed check together."
+      }
+    ]
+  },
+  "starters": {
+    "problem": {
+      "opening": {
+        "visual_cue": "Show the green summary over a running check.",
+        "sfx_tag": "none",
+        "duration_hint": 3
+      },
+      "body": [
+        {
+          "phase": "setup",
+          "text": "You see twelve passed after the first batch and start writing your update. Down the screen, another check is still running.",
+          "visual_cue": "Show the first batch and the remaining check.",
+          "sfx_tag": "none",
+          "duration_hint": 9,
+          "source_ids": [
+            "partial-run"
+          ]
+        },
+        {
+          "phase": "payoff",
+          "text": "When the later check fails, the command exits with status one. The saved result identifies the failure for you. Open it before you share the green summary, and include the command so someone else can repeat the same check.",
+          "visual_cue": "Open the saved result beside the full command.",
+          "sfx_tag": "none",
+          "duration_hint": 16,
+          "source_ids": [
+            "partial-run",
+            "run-result"
+          ]
+        },
+        {
+          "phase": "close",
+          "text": "Save this workflow for your next test run, so the full result is easy to check.",
+          "visual_cue": "Show a checklist beside the result.",
+          "sfx_tag": "none",
+          "duration_hint": 8,
+          "source_ids": []
+        }
+      ]
+    },
+    "contrarian": {
+      "opening": {
+        "visual_cue": "Separate the green line from the rest of the output.",
+        "sfx_tag": "none",
+        "duration_hint": 3
+      },
+      "body": [
+        {
+          "phase": "setup",
+          "text": "The simulated run prints twelve passed as soon as its first batch finishes. You can read that line while the command is running.",
+          "visual_cue": "Show where the first batch ends.",
+          "sfx_tag": "none",
+          "duration_hint": 9,
+          "source_ids": [
+            "partial-run"
+          ]
+        },
+        {
+          "phase": "payoff",
+          "text": "The final status is one because the later check fails. The saved result names that check. If you share the result, put the status beside the command and point to the failing check so your reader can investigate.",
+          "visual_cue": "Show the final status beside the failed check.",
+          "sfx_tag": "none",
+          "duration_hint": 16,
+          "source_ids": [
+            "partial-run",
+            "run-result"
+          ]
+        },
+        {
+          "phase": "close",
+          "text": "Use those three fields in your review notes the next time you report a run.",
+          "visual_cue": "Fill in the three fields in the review notes.",
+          "sfx_tag": "none",
+          "duration_hint": 8,
+          "source_ids": []
+        }
+      ]
+    },
+    "proof_first": {
+      "opening": {
+        "visual_cue": "Highlight the exit status.",
+        "sfx_tag": "none",
+        "duration_hint": 3
+      },
+      "body": [
+        {
+          "phase": "setup",
+          "text": "The first batch in this example prints twelve passed. The summary looks reassuring, but a later check is still running.",
+          "visual_cue": "Show the partial result.",
+          "sfx_tag": "none",
+          "duration_hint": 9,
+          "source_ids": [
+            "partial-run"
+          ]
+        },
+        {
+          "phase": "payoff",
+          "text": "The later check fails and the full command exits with status one. Open the saved results and find the failed check. The earlier line described one batch. The exit code and results tell you how the whole run ended.",
+          "visual_cue": "Show the failed check and exit status together.",
+          "sfx_tag": "none",
+          "duration_hint": 16,
+          "source_ids": [
+            "partial-run",
+            "run-result"
+          ]
+        },
+        {
+          "phase": "close",
+          "text": "Save this workflow for the next time a test summary looks convincing.",
+          "visual_cue": "Show the three-item checklist.",
+          "sfx_tag": "none",
+          "duration_hint": 8,
+          "source_ids": []
+        }
+      ]
+    }
+  },
+  "walkthrough": {
+    "selection": {
+      "candidate_id": "proof_first",
+      "angle": "Check the exit code before you trust the summary."
+    },
+    "edited_close_text": "Before you ship, keep three things together: the command you ran, its exit code, and the actual failing check."
+  }
+}
