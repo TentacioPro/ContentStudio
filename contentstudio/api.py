@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException
 
 from contentstudio.storyboard import ContentValidationError
-from contentstudio.tasks import DEFAULT_DATABASE_PATH, TaskError, TaskService
+from contentstudio.tasks import DEFAULT_DATABASE_PATH, DatabasePathError, TaskError, TaskService
 
 IdempotencyKey = Annotated[list[str], Header(alias="Idempotency-Key", min_length=1, max_length=1)]
 
@@ -110,7 +110,11 @@ def main() -> None:
     parser.add_argument("--db", type=Path, default=DEFAULT_DATABASE_PATH, help="SQLite database file")
     parser.add_argument("--port", type=int, default=8000, help="Loopback TCP port")
     args = parser.parse_args()
-    uvicorn.run(create_app(args.db), host="127.0.0.1", port=args.port)
+    try:
+        app = create_app(args.db)
+    except DatabasePathError as error:
+        parser.error(str(error))
+    uvicorn.run(app, host="127.0.0.1", port=args.port)
 
 
 if __name__ == "__main__":

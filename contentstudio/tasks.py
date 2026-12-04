@@ -3,6 +3,7 @@
 import json
 import re
 import sqlite3
+import tomllib
 from contextlib import closing
 from pathlib import Path
 
@@ -52,6 +53,32 @@ CREATE TABLE IF NOT EXISTS audit_events (
     PRIMARY KEY (task_id, revision)
 );
 """
+
+
+class DatabasePathError(ValueError):
+    """A database path could leave creator data in a ContentStudio checkout."""
+
+
+def _is_contentstudio_checkout(directory: Path) -> bool:
+    if not (directory / ".git").exists():
+        return False
+    try:
+        with (directory / "pyproject.toml").open("rb") as settings:
+            project = tomllib.load(settings).get("project")
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError):
+        return False
+    return isinstance(project, dict) and project.get("name") == "contentstudio"
+
+
+def _resolve_database_path(database_path: str | Path) -> Path:
+    """Keep the database and its sidecars under an ignored checkout path."""
+    path = Path(database_path).resolve()
+    for directory in path.parents:
+        if _is_contentstudio_checkout(directory):
+            relative_path = path.relative_to(directory)
+            if not any(".local." in part for part in relative_path.parts):
+                raise DatabasePathError("A database path inside ContentStudio must match *.local.*.")
+    return path
 
 
 class TaskError(Exception):
@@ -161,7 +188,7 @@ class TaskService:
     """Execute local commands and read current SQLite task views."""
 
     def __init__(self, database_path: str | Path = DEFAULT_DATABASE_PATH):
-        self._database_path = Path(database_path).resolve()
+        self._database_path = _resolve_database_path(database_path)
         self._database_path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self._connect()) as connection:
             mode = connection.execute("PRAGMA journal_mode = WAL").fetchone()[0]

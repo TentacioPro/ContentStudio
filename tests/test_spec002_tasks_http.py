@@ -13,6 +13,8 @@ import pytest
 import uvicorn
 
 from contentstudio.api import create_app
+from contentstudio.demo_fixture import load_demo_fixture
+from contentstudio.tasks import TaskService
 
 
 SPEC_HASH = "8b69ef7989291d5e086ebffada4c9451c2fab9511035f3f3cbdb9b61a79c8afc"
@@ -417,3 +419,137 @@ def test_audit_insert_failure_rolls_back_state_and_key(http, database):
     selected = success(command(http, "story", "hook-selection", 1, "choose", replacement), 2, "hook_selected")
     assert selected["selection"] == replacement
     assert len(audit_events(database, "story")) == 2
+
+
+def test_http_runs_the_cleared_demo_through_both_approval_gates(http):
+    fixture = load_demo_fixture()
+    expected_sources = [
+        {
+            "id": "partial-run",
+            "text": "In the original simulated test run, the first batch prints “12 passed” and a later check fails.",
+        },
+        {
+            "id": "run-result",
+            "text": "The simulated command exits with status 1, and the saved result identifies the failed check.",
+        },
+    ]
+    expected_hooks = [
+        ("problem", "problem", "Your green test summary can hide a failure.", ["partial-run"]),
+        ("contrarian", "contrarian", "A confident summary proves nothing about your tests.", ["partial-run"]),
+        ("proof_first", "proof_first", "One exit code beats a page of reassurance.", ["run-result"]),
+    ]
+    created = success(command(http, "demo", "ideation", 0, "ideate", fixture["ideation"]), 1, "awaiting_hook")
+    assert created["ideation"]["topic"] == "The green test summary"
+    assert created["ideation"]["sources"] == expected_sources
+    assert [
+        (hook["id"], hook["hook_type"], hook["text"], hook["source_ids"])
+        for hook in created["ideation"]["candidates"]
+    ] == expected_hooks
+    assert created["selection"] is None
+    assert request(http, "GET", "demo/approved-storyboard") == (409, APPROVAL_GATE)
+
+    selection = fixture["walkthrough"]["selection"]
+    beats = fixture["starters"][selection["candidate_id"]]
+    assert beats["body"][-1]["text"] == "Save this workflow for the next time a test summary looks convincing."
+    beats["body"][-1]["text"] = fixture["walkthrough"]["edited_close_text"]
+    assert command(http, "demo", "storyboard", 1, "draft", beats) == (409, {"code": "hook_selection_required"})
+    selected = success(command(http, "demo", "hook-selection", 1, "select", selection), 2, "hook_selected")
+    assert selected["selection"] == {
+        "candidate_id": "proof_first",
+        "angle": "Check the exit code before you trust the summary.",
+    }
+
+    draft = success(command(http, "demo", "storyboard", 2, "draft", beats), 3, "storyboard_draft")
+    storyboard = draft["storyboard"]
+    assert storyboard["script"] == (
+        "One exit code beats a page of reassurance.\n"
+        "The first batch in this example prints twelve passed. The summary looks reassuring, "
+        "but a later check is still running.\n"
+        "The later check fails and the full command exits with status one. Open the saved results and find the failed "
+        "check. The earlier line described one batch. The exit code and results tell you how the whole run ended.\n"
+        "Before you ship, keep three things together: the command you ran, its exit code, and the actual failing check."
+    )
+    assert (storyboard["word_count"], storyboard["duration_seconds"]) == (86, 36)
+    assert [(beat["phase"], beat["duration_hint"], beat["source_ids"]) for beat in storyboard["beats"]] == [
+        ("hook", 3, ["run-result"]),
+        ("setup", 9, ["partial-run"]),
+        ("payoff", 16, ["partial-run", "run-result"]),
+        ("close", 8, []),
+    ]
+    assert (storyboard["version"], storyboard["language"], storyboard["angle"]) == (
+        "storyboard-v1", "en", "Check the exit code before you trust the summary."
+    )
+    assert (storyboard["candidate_id"], storyboard["hook_type"], storyboard["rubric_version"]) == (
+        "proof_first", "proof_first", "hooked-v1"
+    )
+    assert request(http, "GET", "demo/approved-storyboard") == (409, APPROVAL_GATE)
+
+    success(approve(http, "demo", draft, "approve"), 4, "storyboard_approved")
+    assert request(http, "GET", "demo/approved-storyboard") == (
+        200,
+        {
+            "storyboard": storyboard,
+            "source_snapshot": expected_sources,
+            "receipt": {
+                "task_id": "demo",
+                "approved_revision": 4,
+                "storyboard_hash": digest(storyboard),
+                "source_snapshot_hash": digest(expected_sources),
+                "candidate_id": "proof_first",
+                "hook_type": "proof_first",
+                "rubric_version": "hooked-v1",
+            },
+        },
+    )
+
+
+@pytest.fixture
+def git_worktree(tmp_path):
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (checkout / ".git").write_text("gitdir: ../repository/.git/worktrees/checkout\n", encoding="utf-8")
+    (checkout / "pyproject.toml").write_text('[project]\nname = "contentstudio"\n', encoding="utf-8")
+    return checkout
+
+
+def test_checkout_rejects_unignored_database_before_creating_files(git_worktree, monkeypatch):
+    monkeypatch.chdir(git_worktree)
+
+    with pytest.raises(ValueError, match=r"\*\.local\.\*"):
+        create_app("tasks.sqlite3")
+
+    assert not list(git_worktree.glob("tasks.sqlite3*"))
+
+
+def test_checkout_rejects_resolved_database_before_creating_parents(git_worktree):
+    path = git_worktree / ".." / git_worktree.name / "private" / "tasks.sqlite3"
+
+    with pytest.raises(ValueError, match=r"\*\.local\.\*"):
+        create_app(path)
+
+    assert not (git_worktree / "private").exists()
+
+
+def test_checkout_accepts_the_ignored_default_database(git_worktree, monkeypatch):
+    monkeypatch.chdir(git_worktree)
+
+    service = TaskService()
+    service.execute("story", "ideation", 0, "create", IDEATION)
+
+    assert (git_worktree / "contentstudio.local.sqlite3").is_file()
+    assert service.get_task("story")["revision"] == 1
+
+
+def test_checkout_accepts_an_external_scratch_database(git_worktree, tmp_path, monkeypatch):
+    monkeypatch.chdir(git_worktree)
+    scratch_root = tmp_path / "other-project"
+    scratch_root.mkdir()
+    (scratch_root / ".git").mkdir()
+    (scratch_root / "pyproject.toml").write_text('[project]\nname = "other-project"\n', encoding="utf-8")
+    scratch = scratch_root / "scratch" / "tasks.sqlite3"
+
+    service = TaskService(scratch)
+    service.execute("story", "ideation", 0, "create", IDEATION)
+
+    assert scratch.is_file()
+    assert service.get_task("story")["revision"] == 1
