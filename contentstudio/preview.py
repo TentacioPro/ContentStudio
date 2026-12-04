@@ -4,7 +4,32 @@ import hashlib
 from pathlib import Path
 import re
 
+from contentstudio.demo_fixture import load_demo_fixture
+from contentstudio.storyboard import canonical_sha256, compile_storyboard, normalize_ideation
 from contentstudio.tasks import TaskError, TaskService
+
+
+def is_approved_demo(approved: dict) -> bool:
+    """Check the approved artifact and receipt against the cleared demo fixture."""
+    fixture = load_demo_fixture()
+    ideation = normalize_ideation(fixture["ideation"])
+    walkthrough = fixture["walkthrough"]
+    selection = walkthrough["selection"]
+    draft = fixture["starters"][selection["candidate_id"]]
+    draft["body"][-1]["text"] = walkthrough["edited_close_text"]
+    storyboard = compile_storyboard(ideation, selection, draft)
+    referenced_ids = {source_id for beat in storyboard["beats"] for source_id in beat["source_ids"]}
+    sources = sorted(
+        (source for source in ideation["sources"] if source["id"] in referenced_ids),
+        key=lambda source: source["id"],
+    )
+    receipt = approved["receipt"]
+    return (
+        approved["storyboard"] == storyboard
+        and approved["source_snapshot"] == sources
+        and receipt["storyboard_hash"] == canonical_sha256(storyboard)
+        and receipt["source_snapshot_hash"] == canonical_sha256(sources)
+    )
 
 
 def _verified_media(metadata: dict, media_path: Path) -> bool:
@@ -60,6 +85,7 @@ def resolve_preview(
     if (
         asset["storyboard_hash"] == current["storyboard_hash"]
         and asset["source_snapshot_hash"] == current["source_snapshot_hash"]
+        and is_approved_demo(approved)
     ):
         preview["video_label"] = "Approved preview"
         preview["binding"] = {

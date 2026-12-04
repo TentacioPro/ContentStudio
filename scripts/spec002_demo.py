@@ -7,8 +7,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from contentstudio.demo_fixture import load_demo_fixture
-from contentstudio.storyboard import canonical_sha256, compile_storyboard
+from contentstudio.preview import is_approved_demo
 from contentstudio.tasks import TaskError, TaskService
 from scripts.spec001_render import (
     FPS,
@@ -18,23 +17,6 @@ from scripts.spec001_render import (
     qa,
     render_ffmpeg,
 )
-
-
-def _require_approved_demo(approved):
-    fixture = load_demo_fixture()
-    selection = fixture["walkthrough"]["selection"]
-    draft = fixture["starters"][selection["candidate_id"]]
-    draft["body"][-1]["text"] = fixture["walkthrough"]["edited_close_text"]
-    storyboard = compile_storyboard(fixture["ideation"], selection, draft)
-    sources = sorted(fixture["ideation"]["sources"], key=lambda source: source["id"])
-    receipt = approved["receipt"]
-    if (
-        approved["storyboard"] != storyboard
-        or approved["source_snapshot"] != sources
-        or receipt["storyboard_hash"] != canonical_sha256(storyboard)
-        or receipt["source_snapshot_hash"] != canonical_sha256(sources)
-    ):
-        raise ValueError("Approve the exact SPEC-002 demo storyboard and sources first")
 
 
 def _write_json(path, value):
@@ -47,7 +29,8 @@ def render_demo(service: TaskService, task_id: str, output: Path) -> dict:
     if output.suffix.lower() != ".mp4":
         raise ValueError("The output path needs an .mp4 filename")
     approved = service.get_approved_storyboard(task_id)
-    _require_approved_demo(approved)
+    if not is_approved_demo(approved):
+        raise ValueError("Approve the exact SPEC-002 demo storyboard and sources first")
     storyboard = approved["storyboard"]
     receipt = approved["receipt"]
     seconds = storyboard["duration_seconds"]

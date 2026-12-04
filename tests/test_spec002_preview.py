@@ -244,6 +244,38 @@ def test_only_the_current_approval_with_both_matching_hashes_can_bind(tmp_path, 
     assert current["binding"] == {"receipt": restored["receipt"], **asset}
 
 
+@pytest.mark.parametrize("changed_hash", ["storyboard_hash", "source_snapshot_hash"])
+def test_relabeling_demo_sidecar_cannot_bind_original_clip_to_edited_content(
+    tmp_path, rendered_demo, changed_hash,
+):
+    from contentstudio.preview import resolve_preview
+
+    output, asset = rendered_asset(rendered_demo)
+    service = TaskService(tmp_path / "tasks.local.sqlite3")
+    fixture = load_demo_fixture()
+    if changed_hash == "storyboard_hash":
+        fixture["walkthrough"]["edited_close_text"] = (
+            "Before you ship, record the command, its exit code, and the failing check."
+        )
+    else:
+        fixture["ideation"]["sources"][0]["text"] = (
+            "The first batch passes before a later check fails."
+        )
+    view = demo_draft(service, "edited", fixture)
+    approved = approve(service, "edited", view)
+    receipt = approved["receipt"]
+    assert {
+        key for key in ("storyboard_hash", "source_snapshot_hash") if asset[key] != receipt[key]
+    } == {changed_hash}
+
+    relabeled_asset = {**asset, changed_hash: receipt[changed_hash]}
+    assert resolve_preview(service, "edited", output, relabeled_asset) == {
+        "storyboard": approved["storyboard"],
+        "video_label": "Sample video",
+        "binding": None,
+    }
+
+
 @pytest.mark.parametrize("changed_and_approved", [False, True], ids=["unapproved_draft", "approved_edit"])
 def test_demo_cli_requires_current_approval_of_the_exact_fixture(tmp_path, changed_and_approved):
     db = tmp_path / "demo.local.sqlite3"
