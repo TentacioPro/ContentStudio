@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import socket
 import sqlite3
 import threading
@@ -14,7 +15,7 @@ import uvicorn
 
 from contentstudio.api import create_app
 from contentstudio.demo_fixture import load_demo_fixture
-from contentstudio.tasks import TaskService
+from contentstudio.tasks import DatabasePathError, TaskService
 
 
 SPEC_HASH = "8b69ef7989291d5e086ebffada4c9451c2fab9511035f3f3cbdb9b61a79c8afc"
@@ -528,6 +529,26 @@ def test_checkout_rejects_resolved_database_before_creating_parents(git_worktree
         create_app(path)
 
     assert not (git_worktree / "private").exists()
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows aliases file and directory names at creation")
+@pytest.mark.parametrize(
+    "relative_database",
+    [
+        pytest.param("tasks.local.", id="final-period"),
+        pytest.param("tasks.local. ", id="final-space"),
+        pytest.param("nested.local./test.db", id="parent-period"),
+        pytest.param("nested.local. /test.db", id="parent-space"),
+        pytest.param("tasks.sqlite3:notes.local.sqlite3", id="alternate-stream"),
+    ],
+)
+def test_checkout_rejects_windows_path_aliases_before_creating_any_files(git_worktree, relative_database):
+    initial_entries = set(git_worktree.iterdir())
+
+    with pytest.raises(DatabasePathError):
+        create_app(git_worktree / relative_database)
+
+    assert set(git_worktree.iterdir()) == initial_entries
 
 
 def test_checkout_accepts_the_ignored_default_database(git_worktree, monkeypatch):

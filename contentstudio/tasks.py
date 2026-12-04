@@ -1,6 +1,7 @@
 """SQLite-backed editorial tasks and the current approval handoff."""
 
 import json
+import os
 import re
 import sqlite3
 import tomllib
@@ -75,8 +76,14 @@ def _resolve_database_path(database_path: str | Path) -> Path:
     path = Path(database_path).resolve()
     for directory in path.parents:
         if _is_contentstudio_checkout(directory):
-            relative_path = path.relative_to(directory)
-            if not any(".local." in part for part in relative_path.parts):
+            parts = path.relative_to(directory).parts
+            # Win32 can trim suffixes or interpret a colon as an alternate data stream.
+            if os.name == "nt" and any(part.endswith((" ", ".")) or ":" in part for part in parts):
+                raise DatabasePathError(
+                    "Windows database paths inside ContentStudio need components without colons, "
+                    "trailing spaces, or trailing periods."
+                )
+            if not any(".local." in part for part in parts):
                 raise DatabasePathError("A database path inside ContentStudio must match *.local.*.")
     return path
 
