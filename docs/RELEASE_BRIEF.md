@@ -31,9 +31,13 @@ Use the [judge walkthrough](../README.md#run-the-judge-walkthrough) as the candi
 
 **PASS** on release candidate `c117685`. A fresh Codex reviewer followed the README from a clean detached checkout. The locked setup took **3.620 s** and the walkthrough produced an approved preview in **31.438 s**, including both manual confirmations. The reviewer decoded the clip and verified the binding. [Worker 3 handback](codex-evidence/sessions/2026-12-19-worker-3-goldfish.md)
 
+## Worker 4 · Stage the public release
+
+**Ready for owner review.** The proposed v0.1.0 release includes a runnable ZIP, optional standalone demo MP4, and checksums. A separate publication copy retains development history and the Codex Evidence Pack with public-safe metadata. HQ verifies the release from the extracted ZIP. [Release notes](RELEASE_NOTES.md) · [Worker 4 handback](codex-evidence/sessions/2026-12-19-worker-4-public-release.md)
+
 ## Next gate
 
-**Publish** · Verify the cleared public copy, commit history, `AGENTS.md`, evidence link, and runnable release. Decide whether to attach the verified sample MP4. Keep the temporary database out of release assets. The owner reviews the proposed publication and submits the entry.
+The owner reviews the package, confirms the target GitHub repository and approves publication. Tagging and uploading to GitHub follow owner approval. The owner submits the entry.
 
 ## Worker handback
 

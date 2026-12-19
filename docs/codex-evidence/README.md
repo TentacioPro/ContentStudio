@@ -14,6 +14,8 @@ This folder is the auditable **Codex Evidence Pack** for the **GeeksforGeeks × 
 | [Worker 1 locked environment](sessions/2026-12-19-worker-1-uv-http.md) | Antigravity's dependency handback and Codex HQ's independent clean-checkout results |
 | [Worker 2 judge walkthrough](sessions/2026-12-19-worker-2-judge-walkthrough.md) | Nested Antigravity handback, independent Codex HQ replay, verified media binding, and focused and full test results |
 | [Worker 3 Goldfish review](sessions/2026-12-19-worker-3-goldfish.md) | Fresh-context verdict, clean-checkout first-preview timing, and decoded media verification |
+| [Worker 4 public release preparation](sessions/2026-12-19-worker-4-public-release.md) | Release handback, clean ZIP replay, public-history checks, and packaging commands |
+| [Public history and commit map](PUBLIC_HISTORY.md) | How this publication copy maps back to earlier evidence and retains development history |
 | [Milestone report](../BUILD_MILESTONE.md) and [release brief](../RELEASE_BRIEF.md) | What shipped locally, the evidence behind it, and what remains before submission |
 
 ## What the judges score
@@ -32,9 +34,9 @@ At a milestone, keep the last generated timeline until a scoped export can inclu
 ## 8-Stage Coverage Summary
 1. **Understand:** Demand/feasibility spikes, hardware baseline (`RTX 3050 4 GB` English `XTTS-v2`), and `AGENTS.md` setup.
 2. **Plan:** Hashed specs (`specs/SPEC-001`..`SPEC-00N`) with red acceptance tests before `src/`.
-3. **Build:** Scoped branches/worktrees using `.agents/skills/`.
+3. **Build:** Scoped branches and worktrees with bounded Codex and Antigravity worker briefs.
 4. **Test:** Unit, real HTTP, and encoded media evidence exists for the local milestone. The judge walkthrough passed 36 focused tests and 203 overall in a separate locked checkout.
 5. **Review:** A fresh reviewer followed the README and verified the release candidate from a clean checkout. The [Goldfish handback](sessions/2026-12-19-worker-3-goldfish.md) records the PASS, commands, timing, and review notes.
 6. **Document:** Architecture, setup, milestone report, prompts, and evidence are checked in.
-7. **Ship:** HQ verified the local judge walkthrough and its approval-bound media. Public release and submission are pending.
-8. **Automate:** GitHub Actions and scheduled verification are planned.
+7. **Ship:** HQ prepared and verified the runnable release ZIP and optional sample. Owner approval, public release, and submission are pending.
+8. **Automate:** The release script packages an explicit Git commit with overwrite protection. GitHub Actions and scheduled verification are planned.
