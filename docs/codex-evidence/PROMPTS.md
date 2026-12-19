@@ -95,3 +95,10 @@ Model and effort come from each run's local Codex rollout where verified.
 | HQ · Codex Desktop | Recover the evidence behind the product, define a self-contained uv release, verify the clean-checkout media path, and organize separate worker briefs with an independent judge check. | `gpt-6.2-sol` / `high`, verified from the HQ chat metadata | Report and release brief at `3414828`. [HQ digest](sessions/2026-12-19-hq-release-coordination.md) |
 | Research worker · Gemini Tasks | Verify the month-long contest requirements from organizer pages and propose a fresh Windows smoke checklist using the official uv docs. Public sources only. | Gemini Neon, as displayed in the app. Effort unavailable. | Completed. HQ verified the submission format and used explicit lockfile enforcement. [HQ digest](sessions/2026-12-19-hq-release-coordination.md) |
 | Release auditor · Antigravity | Inspect the five owner-approved files in an isolated snapshot. Identify the first locked acceptance check and the current prerequisite for a render from an empty database. Read-only scope. | Model and effort unavailable in the returned trace. | FIX. HQ reproduced the empty-database failure from a clean export. [HQ digest](sessions/2026-12-19-hq-release-coordination.md) |
+
+## December 19 · Repository structure review
+
+| Role and surface | Prompt summary | Model and effort | Handback |
+|---|---|---|---|
+| HQ · Codex Desktop | Compare the official Design Agent repository and Claude Code article with the local modules. Shorten the root instructions and document which practices fit the current release. | `gpt-6.2-sol` / `high`, HQ chat metadata | [Structure digest](sessions/2026-12-19-hq-repo-structure.md) |
+| Research worker · Gemini Tasks | Find public-source patterns for a small local repo. Compare workflow docs, handoffs, and render verification with alternatives. | Gemini Neon, as displayed in the app. Effort unavailable. | Completed. HQ verified the upstream references and retained the existing approval state and renderer. [Structure digest](sessions/2026-12-19-hq-repo-structure.md) |

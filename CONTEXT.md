@@ -1,6 +1,6 @@
 # CONTEXT — ContentStudio (`Build with Codex`)
 
-Updated: `2026-12-04` · Repo: `[local path]` · Contest Portal: `https://www.geeksforgeeks.org/build-with-codex-access-code`
+Updated `2026-12-19` · [Contest portal](https://www.geeksforgeeks.org/build-with-codex-access-code)
 
 ## 1. Challenge & Submission Contract
 - **Event:** GeeksforGeeks × OpenAI **Build with Codex: One-Month Challenge** (`2026-11-21` → `2026-12-21`, solo).
@@ -14,7 +14,7 @@ Updated: `2026-12-04` · Repo: `[local path]` · Contest Portal: `https://www.ge
   - Lifecycle Coverage & Depth (**30**) · Codex Capability Use & Fit (**25**) · Model & Reasoning-Effort Discipline (**20**) · Working Result & Engineering Craft (**15**) · Problem Worth Solving & Originality (**10**).
 
 ## 2. What `ContentStudio` Is (Locked Scope)
-A **local-first AI Content Creator & Management Studio** for short-form English video and five-channel repurposing, paired with a **key-free hosted Live Demo** for judges:
+A **local-first AI Content Creator & Management Studio** for short-form English video and five-channel repurposing, with a **key-free judge demo**.
 1. **Skill-Guided Ideation & *Hooked* Retention Gate:** Niche/trend discovery + *Hooked* behavioral loop (`Trigger → Action → Variable Reward → Investment`) + mandatory human hook selection (anti-AI-slop).
 2. **Script & Storyboard Compiler:** Tight 30–45s English script + beat JSON (`text`, `visual_cue`, `sfx_tag`, `duration_hint`) with deterministic word/hook validation.
 3. **Captions-only preview and local media:** Derive caption timing for the approved demo story and pre-render one `1080×1920` short with FFmpeg, generated audio, and encoded media QA. SPEC-001 records the local XTTS-v2 hardware result and the faster-whisper and Remotion experiments.
@@ -27,13 +27,13 @@ A **local-first AI Content Creator & Management Studio** for short-form English 
 - Live 4-platform auto-posting OAuth (`YouTube / Meta / Threads / X` app approvals take weeks).
 - Cloud GPU hosting for `XTTS-v2` / live `Remotion` renders (keep heavy media generation local; keep Live URL fast & deterministic).
 - Generative audio-FX AI models (use `FFmpeg` + curated SFX library).
-- Tamil/Tanglish TTS voice cloning (handled separately from this English-first MVP; Wispr Flow hackathon `[local path]` covers Tanglish voice workflows).
+- Tamil/Tanglish TTS and voice cloning are deferred from the English-first MVP.
 
-## 4. Calendar & Immediate Next Action
-- **Priority Window `Nov 26–29`:** Complete **Scaler × Wispr Flow (`[local path]`)** R1/R2 first.
-- **Next Step Here** — [SPEC-002](specs/SPEC-002-storyboard-and-hook-gates.md) is complete. Await owner direction before starting any next spec. [Verification evidence](docs/codex-evidence/STAGE_SCORECARD.md)
+## 4. Current release gate
+
+The [release brief](docs/RELEASE_BRIEF.md) owns the current work order. Start with the clean uv environment and the real HTTP suite for [SPEC-002](specs/SPEC-002-storyboard-and-hook-gates.md). The [stage scorecard](docs/codex-evidence/STAGE_SCORECARD.md) records which checks have run.
 
 ## 5. Deep Context Docs
 - [docs/CONTEST_RUBRIC_AND_WORKFLOW.md](docs/CONTEST_RUBRIC_AND_WORKFLOW.md) — Official scoring rubric, 12 `agent-engine` sprint rules, 4-layer gate, and Codex Evidence workflow.
 - [docs/ARCHITECTURE_AND_SPECS.md](docs/ARCHITECTURE_AND_SPECS.md) — Core pipeline, OSS offloading stack, `SPEC-001`..`SPEC-006`, and UI/UX design tokens.
-- [docs/DESIGN_IDEAS_AND_HOOKED_FRAMEWORK.md](docs/DESIGN_IDEAS_AND_HOOKED_FRAMEWORK.md) — Anti-slop human gates, *Hooked* behavioral patterns, LangChain Content Studio memory separation, and 4-channel repurposing rules.
+- [docs/DESIGN_IDEAS_AND_HOOKED_FRAMEWORK.md](docs/DESIGN_IDEAS_AND_HOOKED_FRAMEWORK.md) — Human gates, *Hooked* behavioral patterns, LangChain Content Studio memory separation, and five-channel repurposing rules.

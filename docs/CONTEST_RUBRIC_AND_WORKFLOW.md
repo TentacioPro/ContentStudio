@@ -1,5 +1,7 @@
 # Contest Rubric, 8-Stage Lifecycle & Sprint Engineering Rules
 
+This is the longer-term engineering workflow. The [release brief](RELEASE_BRIEF.md) sets the current submission scope and first verification gate. The [stage scorecard](codex-evidence/STAGE_SCORECARD.md) records implemented and pending work.
+
 ## 1. Official GFG × OpenAI Scoring Criteria (100 Points)
 
 | Criterion | Points | How `ContentStudio` Earns Maximum Points |
@@ -7,8 +9,8 @@
 | **Lifecycle Coverage & Depth** | **30** | Explicit artifacts across all **8 official stages**: `Understand, Plan, Build, Test, Review, Document, Ship, Automate`. |
 | **Codex Capability Use & Fit** | **25** | `AGENTS.md`, `.agents/skills/`, isolated git worktrees per spec, fresh-context `@codex review` PRs, scheduled tasks, and GitHub Actions. |
 | **Model & Reasoning-Effort Discipline** | **20** | Deliberate routing (`high` for architecture/specs/concurrency/security/review; `medium` for API/pipeline/tests; `low` for UI copy/fixtures) logged via `scripts/codex_evidence.py`. |
-| **Working Result & Engineering Craft** | **15** | 4-layer verification gate + key-free hosted Live URL + local GPU `XTTS-v2` / `Remotion` runnable release. |
-| **Problem Worth Solving & Originality** | **10** | Solves AI content slop with mandatory human taste gates, programmatic `Remotion` + local `XTTS-v2`, and real CSV retention feedback across 4 channels. |
+| **Working Result & Engineering Craft** | **15** | Repeatable, key-free judge walkthrough as a runnable release or live URL, backed by loopback tests and encoded media checks. |
+| **Problem Worth Solving & Originality** | **10** | Creator control over source-based hooks and storyboard approval, with a matching preview and a planned retention feedback loop. |
 
 ---
 
@@ -29,10 +31,10 @@
 ---
 
 ## 3. Upgraded 4-Layer Verification Gate
-Every milestone before Ship must pass all four layers:
+These four layers describe the complete studio. The release brief defines the checks for the current artifact.
 1. **Layer 1 — Unit, Schema & Concurrency (`pytest` / `vitest`):** Storyboard bounds, *Hooked* rubric validation, CSV analytics parser, idempotency keys, secret redaction.
 2. **Layer 2 — Live API & Pipeline Integration (`pytest`):** Real FastAPI + SQLite WAL integration tests (no mocked DBs) + 4 behavioral eval patterns (tool choice/order, state outcome, multi-turn revision invalidating stale approvals, worker handoffs) + deterministic `FFmpeg`/`Remotion` video QA (duration, resolution `1080×1920`, `-16 LUFS` non-silent audio).
-3. **Layer 3 — Playwright Full-Stack UI/UX & Network E2E (`scripts/verify_e2e.py`):** Ported from `[local path]`: ephemeral local server, `1440px` / `768px` / `390px` viewports, **zero `pageerror`**, **zero HTTP `>=400`**, zero horizontal overflow, full 90s Live Demo user flow + screenshots/traces.
+3. **Layer 3 — Playwright UI and network tests (planned):** Ephemeral local server, `1440px` / `768px` / `390px` viewports, no unexpected browser or HTTP errors, no horizontal overflow, and a 90s judge flow with screenshots and traces once the UI lands.
 4. **Layer 4 — Static Hygiene, Security & Codex Evidence Pack:** `ruff`, `pyright`, `tsc`/`eslint`, secret scan over `docs/codex-evidence/`, and running `python scripts/codex_evidence.py` to refresh `TIMELINE.json` & `TIMELINE.md`.
 
 ---
@@ -44,5 +46,5 @@ Every milestone before Ship must pass all four layers:
 4. **Test** → 4-layer `scripts/gate.py` (`pytest` + API + Playwright + Video QA).
 5. **Review** → GitHub PRs tagged with **`@codex review`** + fresh-context UI screenshot QA.
 6. **Document** → `README.md`, setup guides, `docs/codex-evidence/PROMPTS.md`, `STAGE_SCORECARD.md`, `sessions/`.
-7. **Ship** → Deployed Live URL (key-free demo) + clean GitHub release instructions for local `XTTS-v2` + `Remotion`.
+7. **Ship** → A key-free live URL or runnable release with clean-checkout instructions. [Organizer rules](https://www.geeksforgeeks.org/build-with-codex-access-code#build-challenge)
 8. **Automate** → `.github/workflows/ci.yml` + scheduled fixture/link/evidence check (`codex_evidence.py`).
