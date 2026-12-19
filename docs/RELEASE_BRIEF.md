@@ -27,10 +27,13 @@ Build and test within ContentStudio. Keep the fixtures, release instructions, an
 
 Use the [judge walkthrough](../README.md#run-the-judge-walkthrough) as the candidate for fresh-context review. It generates the preview and both sidecars locally.
 
-## Next gates
+## Worker 3 · Fresh-context Goldfish review
 
-1. **Goldfish review** · Give the reviewer only the public README, release candidate, and evidence index. Have them follow the instructions from a clean checkout, record the time to the first preview, and return PASS or FIX with the first reproducible problem.
-2. **Publish** · Verify the cleared public copy, commit history, `AGENTS.md`, evidence link, and runnable release. Decide whether to attach the verified sample MP4. Keep the temporary database out of release assets. The owner reviews the proposed publication and submits the entry.
+**PASS** on release candidate `c117685`. A fresh Codex reviewer followed the README from a clean detached checkout. The locked setup took **3.620 s** and the walkthrough produced an approved preview in **31.438 s**, including both manual confirmations. The reviewer decoded the clip and verified the binding. [Worker 3 handback](codex-evidence/sessions/2026-12-19-worker-3-goldfish.md)
+
+## Next gate
+
+**Publish** · Verify the cleared public copy, commit history, `AGENTS.md`, evidence link, and runnable release. Decide whether to attach the verified sample MP4. Keep the temporary database out of release assets. The owner reviews the proposed publication and submits the entry.
 
 ## Worker handback
 

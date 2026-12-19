@@ -116,3 +116,10 @@ Model and effort come from each run's local Codex rollout where verified.
 |---|---|---|---|
 | Nested implementation worker · Antigravity CLI | Package the authored SPEC-002 fixture as a two-confirmation CLI. Start from an empty database over real loopback HTTP and publish only the FFmpeg media that binds to the official approval receipt. | Gemini Neon / medium, as displayed in the CLI | Two-file walkthrough and test handback. The worker’s uv command stopped at the Windows cache lock. [Worker 2 digest](sessions/2026-12-19-worker-2-judge-walkthrough.md) |
 | HQ verifier · Codex Desktop | Review the two-file diff, replay both gates in a clean checkout, independently decode the output, exercise refusals, and run the complete suite. | `gpt-6.2-sol` / `high`, HQ chat metadata | Revision 4 preview verified. 36 focused and 203 full tests passed. [Worker 2 digest](sessions/2026-12-19-worker-2-judge-walkthrough.md) |
+
+## December 19 · Worker 3 Goldfish review
+
+| Role and surface | Prompt summary | Model and effort | Handback |
+|---|---|---|---|
+| Fresh-context reviewer · Codex subagent | Use only the README, clean release candidate, and evidence index. Follow the judge instructions, time the first approved preview, verify the clip and its binding, and return PASS or FIX. | Inherited the HQ session model and effort (`gpt-6.2-sol` / `high`) | PASS on `c117685`. 3.620 s setup and 31.438 s through the first approved preview. [Worker 3 handback](sessions/2026-12-19-worker-3-goldfish.md) |
+| HQ coordinator · Codex Desktop | Prepare the pristine release candidate, verify the worker's published outputs, and record the verdict without editing the reviewed candidate. | `gpt-6.2-sol` / `high`, HQ chat metadata | Confirmed candidate identity and media metadata, checked MP4 hash against the asset sidecar, and recorded the handback. [Worker 3 handback](sessions/2026-12-19-worker-3-goldfish.md) |
