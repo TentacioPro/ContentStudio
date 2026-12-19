@@ -1,11 +1,12 @@
 # SPEC-001 vertical render
 
-Run these commands from the repository root using Python 3.11 or later and local FFmpeg and FFprobe. Use a scratch folder on D: for generated media, word timings, temporary files, and the npm cache.
+Run these commands from the repository root using Python 3.11 or later and local FFmpeg and FFprobe. Use an ignored scratch folder for generated media, word timings, temporary files, and the npm cache.
 
 ## Captions-only fallback
 
 ```powershell
-$spikeMedia = '[local path]'
+$spikeMedia = Join-Path (Get-Location) 'spec001.local.scratch'
+New-Item -ItemType Directory -Path $spikeMedia -Force | Out-Null
 python -B scripts/spec001_render.py fallback --output "$spikeMedia/fallback.mp4"
 python -B scripts/spec001_render.py qa --input "$spikeMedia/fallback.mp4" --captions "$spikeMedia/fallback.words.json"
 ```
@@ -22,16 +23,16 @@ Push-Location remotion/spec001
 npm ci --no-audit --no-fund
 Pop-Location
 
-$spikeChrome = '[local path]'
+$spikeChrome = '<path to a local Chromium executable>'
 python -B scripts/spec001_render.py fallback --engine remotion --browser-executable $spikeChrome --output "$spikeMedia/remotion.mp4"
 ```
 
 `--browser-executable` points to a local Chromium-based browser. With the option omitted, Remotion can provision its headless browser.
 
-To render authorized narration, supply the final WAV and its word timing JSON. Each word has a nonblank `word` and numeric `start` and `end` in seconds since the beginning of that WAV.
+To render authorized narration, put the final WAV and word timing JSON in the authorized-narration scratch folder. Each word has a nonblank `word` and numeric `start` and `end` in seconds since the beginning of that WAV.
 
 ```powershell
-$spikeVoice = '[local path]'
+$spikeVoice = Join-Path $spikeMedia 'authorized-narration'
 python -B scripts/spec001_render.py render --narration "$spikeVoice/narration.wav" --captions "$spikeVoice/words.json" --browser-executable $spikeChrome --output "$spikeMedia/narrated.mp4"
 ```
 

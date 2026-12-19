@@ -1,6 +1,6 @@
 # Design Studio, Anti-Slop Gates & *Hooked* Content Framework
 
-Distilled from our conversation (`Agent_Engineering_Expanded_2026-11-24.zip` LangChain `Content Studio`, `[local path]`, `[local path]`, and `brainstorming.md`).
+Drawn from the original BlogKit and ContentStudio brainstorming and the LangChain workflow research.
 
 ---
 
@@ -21,7 +21,7 @@ Generic AI content generators fail because they jump straight from 1 prompt to f
 ---
 
 ## 2. *Hooked* Behavioral Rubric (Original Skill Checklist — No Book PDF Ingestion)
-Distill behavioral triggers into a clean `.agents/skills/hooked-retention/SKILL.md` rubric applied to every hook & CTA:
+Distill behavioral triggers into a reusable retention rubric applied to every hook & CTA:
 - **External / Internal Trigger (0–3s):** Does the opening line name a specific recurring frustration (`"Why your AI agent claims tests pass when they fail"`) rather than generic hype?
 - **Action (Frictionless Payoff):** Can the viewer grasp the core visual/point in the first 5 seconds with sound off (kinetic captions + clear visual beat)?
 - **Variable Reward (Curiosity / Insight Gap):** Does the middle deliver an unexpected proof, counterexample, or concrete artifact rather than predictable tips?
