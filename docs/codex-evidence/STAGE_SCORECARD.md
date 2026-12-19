@@ -1,5 +1,18 @@
 # 8-Stage Codex Lifecycle Scorecard
 
+## December 19 release checkpoint
+
+| Stage | Verified or pending evidence |
+|---|---|
+| Understand, Plan | HQ traced the earlier concept and narrowed the judge path to the authored fixture, two editorial gates, and a matching preview. The coordinator assigned bounded research and review briefs. |
+| Build, Test | The existing SPEC-001/002 integration is recorded below. On December 19, a clean export rendered the separate offline fallback and loaded the packaged demo fixture. A uv dry run resolved the declared runtime dependencies. The HTTP suite still needs a rerun in the fresh pinned environment. |
+| Review, Document | HQ compared the independent Gemini handback with the organizer and Astral sources. Antigravity independently identified the missing test dependency and the existing renderer's approved-task prerequisite. HQ reproduced the empty-database failure. The milestone report and release brief are committed. The fresh full-release reviewer is pending a runnable candidate. |
+| Ship, Automate | A runnable release, public repository, contest submission, and automated release verification are pending. |
+
+The [HQ session digest](sessions/2026-12-19-hq-release-coordination.md) records the evidence, model and effort provenance, and decisions for this checkpoint.
+
+## Lifecycle evidence
+
 | Stage | Status | Primary Evidence / Files | Codex Capabilities & Surfaces | Model & Effort Used |
 |---|---|---|---|---|
 | **1. Understand** | `in_progress` | [SPEC-001 hardware decision](SPEC-001-spike.md) and `CONTEXT.md` | Scoped hardware feasibility evidence, local GPU benchmark | `high` on the hardware worker |

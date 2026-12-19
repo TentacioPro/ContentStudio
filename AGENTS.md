@@ -21,4 +21,8 @@
 - **`high` effort:** Architecture, `SPEC-NNN` planning, TTS/FFmpeg/Remotion invariants, security/redaction, and `@codex review`.
 - **`medium` effort:** FastAPI routes, SQLite/analytics ingest, Remotion templates, and integration tests.
 - **`low` effort:** Static fixtures, UI copy/tokens, formatting, and routine doc sync.
-- Run `python scripts/codex_evidence.py` before PRs/milestones to update `docs/codex-evidence/TIMELINE.json` and `TIMELINE.md`.
+
+## Codex Evidence Pack checkpoint
+- For each project task, add a sanitized prompt entry and a session digest under `docs/codex-evidence/`. Record the stage, scope, base or resulting commit, tool and surface, model and effort when verified, commands, outcome, and next check. Record incomplete or interrupted runs with their last verified step.
+- HQ records each worker brief, handback, accepted decision, and independent verification. Attribute each contribution to its actual tool and mark unavailable model or effort metadata.
+- Update the stage scorecard at each milestone. Refresh `TIMELINE.json` and `TIMELINE.md` with `uv run --locked python scripts/codex_evidence.py --codex-root <approved-rollout-directory>` once the lockfile and scoped rollout input are available. Preserve the last generated snapshot until a scoped refresh can include its evidence.

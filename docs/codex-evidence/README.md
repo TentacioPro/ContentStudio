@@ -7,15 +7,28 @@ This folder is the auditable **Codex Evidence Pack** for the **GeeksforGeeks × 
 |---|---|
 | [STAGE_SCORECARD.md](STAGE_SCORECARD.md) | Coverage across all **8 official stages**: `Understand, Plan, Build, Test, Review, Document, Ship, Automate` |
 | [PROMPTS.md](PROMPTS.md) | Goal prompts, spec prompts, and review prompts with model & reasoning effort |
-| [TIMELINE.md](TIMELINE.md) & [TIMELINE.json](TIMELINE.json) | Auto-extracted time spent, active build windows, token usage, and model/effort routing from Codex session logs + Git commits |
-| [sessions/](sessions/) | Redacted session digests (zero PII, zero secrets, zero employer data) |
+| [TIMELINE.md](TIMELINE.md) & [TIMELINE.json](TIMELINE.json) | Generated snapshot of Codex activity and Git history through the December 4 integration |
+| [sessions/](sessions/) | Sanitized session digests for build, verification, and review |
+| [December 19 HQ digest](sessions/2026-12-19-hq-release-coordination.md) | Release decisions, worker briefs and handbacks, local verification, model attribution, and the first open gate |
+| [Milestone report](../BUILD_MILESTONE.md) and [release brief](../RELEASE_BRIEF.md) | What shipped locally, the evidence behind it, and what remains before submission |
+
+## What the judges score
+
+The organizer awards 30 points for lifecycle coverage and depth, 25 for how Codex was applied, and 20 for model and reasoning-effort discipline. Working result and engineering craft carry 15 points. Problem and originality carry 10. The evidence pack documents work across those categories. The submission also requires public GitHub history with `AGENTS.md` and a live URL or runnable release. [Organizer’s judging and submission rules](https://www.geeksforgeeks.org/build-with-codex-access-code#build-challenge)
+
+## Evidence for each task
+
+1. HQ records the decision, lifecycle stage, expected result, worker brief, base revision, and accepted context.
+2. The worker returns the surface, model and effort if available, commands, outcomes, artifact or commit, and any blocker. Record failed or interrupted checks as they happened.
+3. HQ verifies the handback, records what it accepted or sent back, and updates the scorecard. Use a fresh reviewer for the release walkthrough.
+4. Attribute each contribution to the tool that actually did it. Record external research and review separately from Codex execution. Keep credentials, account links, and private raw transcripts outside the checked-in pack. The reader can audit the release from these checked-in files.
 
 ## 8-Stage Coverage Summary
 1. **Understand:** Demand/feasibility spikes, hardware baseline (`RTX 3050 4 GB` English `XTTS-v2`), and `AGENTS.md` setup.
 2. **Plan:** Hashed specs (`specs/SPEC-001`..`SPEC-00N`) with red acceptance tests before `src/`.
 3. **Build:** Scoped branches/worktrees using `.agents/skills/`.
-4. **Test:** 4-layer gate (`pytest` unit → real HTTP API → Playwright `1440/768/390` E2E → video/static/secret checks).
-5. **Review:** PRs with `@codex review` + fresh-context diff checks.
-6. **Document:** Architecture, setup, and live evidence sync.
-7. **Ship:** Live key-free URL + runnable local release.
-8. **Automate:** GitHub Actions CI + scheduled `codex_evidence.py` & fixture-health verification.
+4. **Test:** Unit, real HTTP, and encoded media evidence exists for the local milestone. The fresh uv rerun and Playwright release review remain pending.
+5. **Review:** Fresh-context spec and standards reviews are captured in the session digests. A clean-checkout Goldfish review is planned for the release candidate.
+6. **Document:** Architecture, setup, milestone report, prompts, and evidence are checked in.
+7. **Ship:** The approved local media has been verified. A judge-ready public runnable release and submission remain pending.
+8. **Automate:** GitHub Actions and scheduled verification are planned.

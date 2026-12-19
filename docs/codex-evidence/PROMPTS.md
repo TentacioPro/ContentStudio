@@ -87,3 +87,11 @@ Model and effort come from each run's local Codex rollout where verified.
 | 13:47:47 | Coordinator | Backfill interrupted runs from local rollout metadata and verify owner approval. | `gpt-6.2-sol` / `xhigh` | `abc6c0d` · [digest](sessions/2026-12-04-SPEC-002-evidence-rollout-backfill.md) |
 | 13:48:43 | Worker | Sync the completion docs and regenerate the public timeline. | `gpt-6.2-sol` / `low` | [digest](sessions/2026-12-04-SPEC-002-doc-sync-worker.md) |
 | 13:54:27 | Coordinator | Verify final main tests, approval source, media checksum and the evidence index. | `gpt-6.2-sol` / `xhigh` | `4aa267c` · [digest](sessions/2026-12-04-SPEC-002-doc-main-integration.md) |
+
+## December 19 · HQ release coordination
+
+| Role and surface | Prompt summary | Model and effort | Handback |
+|---|---|---|---|
+| HQ · Codex Desktop | Recover the evidence behind the product, define a self-contained uv release, verify the clean-checkout media path, and organize separate worker briefs with an independent judge check. | `gpt-6.2-sol` / `high`, verified from the HQ chat metadata | Report and release brief at `3414828`. [HQ digest](sessions/2026-12-19-hq-release-coordination.md) |
+| Research worker · Gemini Tasks | Verify the month-long contest requirements from organizer pages and propose a fresh Windows smoke checklist using the official uv docs. Public sources only. | Gemini Neon, as displayed in the app. Effort unavailable. | Completed. HQ verified the submission format and used explicit lockfile enforcement. [HQ digest](sessions/2026-12-19-hq-release-coordination.md) |
+| Release auditor · Antigravity | Inspect the five owner-approved files in an isolated snapshot. Identify the first locked acceptance check and the current prerequisite for a render from an empty database. Read-only scope. | Model and effort unavailable in the returned trace. | FIX. HQ reproduced the empty-database failure from a clean export. [HQ digest](sessions/2026-12-19-hq-release-coordination.md) |
