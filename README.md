@@ -23,7 +23,7 @@ A fresh reviewer completed the first preview in 31.44 seconds after the locked s
 
 ## What v0.1.0 includes
 
-- A deterministic 36-second storyboard from the authored fixture, with source references, a selected hook and angle, and an editable closing beat.
+- A deterministic 36-second storyboard from the authored fixture, with source references, a selected hook and angle, and an authored closing edit.
 - A local API that stores the workflow in SQLite, checks revisions at approval, and issues an approval receipt.
 - A 1080 × 1920 captions-only MP4 with timed words, synthetic audio, and an FFmpeg-verified binding to the approved storyboard.
 - A locked uv environment and tests covering the approval flow, preview binding, and media rendering.
