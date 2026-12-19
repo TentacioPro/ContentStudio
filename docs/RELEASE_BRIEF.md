@@ -1,0 +1,31 @@
+# ContentStudio release brief
+
+## Outcome
+
+A fresh Windows checkout runs the existing SPEC-002 approval-and-preview workflow using Python 3.11, uv, and FFmpeg. The demo uses an authored fixture and needs no API keys.
+
+## Checkout and ownership
+
+Content Studio HQ owns scope and integration. Each Antigravity or Codex implementation worker gets one brief, one checkout, and ownership of the files listed in its brief. Gemini research workers use public sources and return a handback to HQ. Switch to a second subscription when the current seat is blocked by quota. Carry forward this brief, the verified baseline, and the last handback.
+
+## Scope
+
+Build and test within ContentStudio. Keep the fixtures, release instructions, and evidence in this repo or its release bundle. Keep optional downloader, TTS, and model inputs explicitly configured. The judge flow requires only the pinned environment, FFmpeg, and the released files.
+
+## Worker 1 · Reproduce the Python environment
+
+- Read `AGENTS.md`, then `pyproject.toml`, `README.md`, `tests/test_spec002_tasks_http.py`, and `scripts/spec002_demo.py`.
+- Own `pyproject.toml` and `uv.lock` for this brief. Add a locked development test dependency for pytest. Use CPython 3.11 and `uv sync --locked` in a fresh project environment. Run the eight real HTTP cases, then `uv run --locked pytest -q`. Keep the dry-run result and test logs in the handback.
+- The host's old environment had FastAPI 0.116.1 with Starlette 1.10.0. All eight HTTP cases stopped at initialization. A uv dry run resolved the repo's declared runtime pins. Reproduce with that resolved set before proposing a dependency or API change.
+- Route a surviving failure back to HQ with its first failing command and exact error. Preserve the cases that cover approval, retries, concurrency, and rollback.
+
+## Next gates
+
+1. **Runnable release** · Package an authored fixture walkthrough from an empty demo database. Bind the clear sample preview to the approved storyboard. Use a locally generated 36-second asset or a verified release attachment. Keep the test database out of the release.
+2. **Evidence** · Update the stage scorecard from verified results. Link the milestone report and sanitized evidence. Release readers use the checked-in evidence. Raw rollout ingestion is an explicit task for the authoring seat.
+3. **Goldfish review** · Give the reviewer only the public README, release candidate, and evidence index. Have them follow the instructions from a clean checkout, record the time to the first preview, and return PASS or FIX with the first reproducible problem.
+4. **Publish** · Verify the cleared public copy, commit history, `AGENTS.md`, evidence link, and runnable release. The owner reviews the proposed publication and submits the entry.
+
+## Worker handback
+
+Record the base commit, commands and versions, outcomes, artifacts or changed files, the next verification point, and any blocker. Keep the handback short enough for another worker to resume from it directly.
