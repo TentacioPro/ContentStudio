@@ -20,6 +20,15 @@ include = ["contentstudio", "contentstudio.*"]
 [tool.setuptools.package-data]
 contentstudio = ["data/*.json"]
 
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

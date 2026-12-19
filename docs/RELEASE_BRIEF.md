@@ -14,8 +14,10 @@ Build and test within ContentStudio. Keep the fixtures, release instructions, an
 
 ## Worker 1 · Reproduce the Python environment
 
+**Verified.** The lockfile and pytest dev group run on CPython 3.11.9. HQ independently ran 17 cases in the HTTP test module and all 195 tests overall from a clean export. The module includes the eight cases that previously stopped at startup. [Worker 1 commands and results](codex-evidence/sessions/2026-12-19-worker-1-uv-http.md)
+
 - Read `AGENTS.md`, then `pyproject.toml`, `README.md`, `tests/test_spec002_tasks_http.py`, and `scripts/spec002_demo.py`.
-- Own `pyproject.toml` and `uv.lock` for this brief. Add a locked development test dependency for pytest. Use CPython 3.11 and `uv sync --locked` in a fresh project environment. Run the eight real HTTP cases, then `uv run --locked pytest -q`. Keep the dry-run result and test logs in the handback.
+- Own `pyproject.toml` and `uv.lock` for this brief. Add a locked development test dependency for pytest. Use CPython 3.11 and `uv sync --locked` in a fresh project environment. Run `tests/test_spec002_tasks_http.py`, then `uv run --locked pytest -q`. Keep the dry-run result and test logs in the handback.
 - The host's old environment had FastAPI 0.116.1 with Starlette 1.10.0. All eight HTTP cases stopped at initialization. A uv dry run resolved the repo's declared runtime pins. Reproduce with that resolved set before proposing a dependency or API change.
 - Route a surviving failure back to HQ with its first failing command and exact error. Preserve the cases that cover approval, retries, concurrency, and rollback.
 

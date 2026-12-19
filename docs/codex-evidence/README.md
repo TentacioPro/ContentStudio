@@ -11,6 +11,7 @@ This folder is the auditable **Codex Evidence Pack** for the **GeeksforGeeks × 
 | [sessions/](sessions/) | Sanitized session digests for build, verification, and review |
 | [December 19 HQ digest](sessions/2026-12-19-hq-release-coordination.md) | Release decisions, worker briefs and handbacks, local verification, model attribution, and the first open gate |
 | [Repository structure review](sessions/2026-12-19-hq-repo-structure.md) | Primary-source comparisons, independent research handback, and the resulting documentation changes |
+| [Worker 1 locked environment](sessions/2026-12-19-worker-1-uv-http.md) | Antigravity's dependency handback and Codex HQ's independent clean-checkout results |
 | [Milestone report](../BUILD_MILESTONE.md) and [release brief](../RELEASE_BRIEF.md) | What shipped locally, the evidence behind it, and what remains before submission |
 
 ## What the judges score
@@ -24,13 +25,13 @@ The organizer awards 30 points for lifecycle coverage and depth, 25 for how Code
 3. HQ verifies the handback, records what it accepted or sent back, and updates the scorecard. Use a fresh reviewer for the release walkthrough.
 4. Attribute each contribution to the tool that actually did it. Record external research and review separately from Codex execution. Keep credentials, account links, and private raw transcripts outside the checked-in pack. The reader can audit the release from these checked-in files.
 
-At a milestone, keep the last generated timeline until a scoped export can include its evidence. After the lockfile is available, the authoring seat can run `uv run --locked python scripts/codex_evidence.py --codex-root <approved-rollout-directory>`. The released pack uses the checked-in timeline and sanitized digests.
+At a milestone, keep the last generated timeline until a scoped export can include its evidence. The authoring seat can run `uv run --locked python scripts/codex_evidence.py --codex-root <approved-rollout-directory>` when that input is available. The released pack uses the checked-in timeline and sanitized digests.
 
 ## 8-Stage Coverage Summary
 1. **Understand:** Demand/feasibility spikes, hardware baseline (`RTX 3050 4 GB` English `XTTS-v2`), and `AGENTS.md` setup.
 2. **Plan:** Hashed specs (`specs/SPEC-001`..`SPEC-00N`) with red acceptance tests before `src/`.
 3. **Build:** Scoped branches/worktrees using `.agents/skills/`.
-4. **Test:** Unit, real HTTP, and encoded media evidence exists for the local milestone. The fresh uv rerun and Playwright release review remain pending.
+4. **Test:** Unit, real HTTP, and encoded media evidence exists for the local milestone. The locked uv rerun passed 17 cases in the HTTP test module and 195 tests overall. Playwright release review remains pending.
 5. **Review:** Fresh-context spec and standards reviews are captured in the session digests. A clean-checkout Goldfish review is planned for the release candidate.
 6. **Document:** Architecture, setup, milestone report, prompts, and evidence are checked in.
 7. **Ship:** The approved local media has been verified. A judge-ready public runnable release and submission remain pending.

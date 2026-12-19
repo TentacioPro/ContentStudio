@@ -31,7 +31,7 @@ A **local-first AI Content Creator & Management Studio** for short-form English 
 
 ## 4. Current release gate
 
-The [release brief](docs/RELEASE_BRIEF.md) owns the current work order. Start with the clean uv environment and the real HTTP suite for [SPEC-002](specs/SPEC-002-storyboard-and-hook-gates.md). The [stage scorecard](docs/codex-evidence/STAGE_SCORECARD.md) records which checks have run.
+The [release brief](docs/RELEASE_BRIEF.md) owns the current work order. Worker 1 verified the locked environment and real HTTP suite for [SPEC-002](specs/SPEC-002-storyboard-and-hook-gates.md). The next gate is the authored-fixture walkthrough from an empty database. The [stage scorecard](docs/codex-evidence/STAGE_SCORECARD.md) records the completed checks.
 
 ## 5. Deep Context Docs
 - [docs/CONTEST_RUBRIC_AND_WORKFLOW.md](docs/CONTEST_RUBRIC_AND_WORKFLOW.md) — Official scoring rubric, 12 `agent-engine` sprint rules, 4-layer gate, and Codex Evidence workflow.

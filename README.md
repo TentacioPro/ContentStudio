@@ -15,16 +15,17 @@ SPEC-001 verified the captions-only FFmpeg fallback. The XTTS-v2 hardware run ex
 
 SPEC-002 is complete. The local service records human hook selection and storyboard approval, compiles a deterministic storyboard, and issues a receipt for the approved revision. The FFmpeg command renders the matching captions-only demo from that receipt. [SPEC-002](specs/SPEC-002-storyboard-and-hook-gates.md) · [Verification evidence](docs/codex-evidence/STAGE_SCORECARD.md)
 
-Start the loopback API.
+Use Python 3.11, uv, FFmpeg, and FFprobe. From the repo root in PowerShell, sync the locked environment and start the loopback API.
 
 ```powershell
-python -m contentstudio.api --db contentstudio.local.sqlite3
+uv sync --locked --python 3.11
+uv run --locked --python 3.11 python -m contentstudio.api --db contentstudio.local.sqlite3
 ```
 
 After approving the demo task, render it using the API's database and the approved task ID. Replace the angle-bracketed placeholders with your database path, task ID, and MP4 output path.
 
 ```text
-python -m scripts.spec002_demo --db <approved database> --task-id <id> --output <mp4>
+uv run --locked --python 3.11 python -m scripts.spec002_demo --db <approved database> --task-id <id> --output <mp4>
 ```
 
 ## Planned Architecture (MVP)
@@ -36,6 +37,8 @@ python -m scripts.spec002_demo --db <approved database> --task-id <id> --output 
 
 ## Quick Verification (Current Stage)
 ```powershell
-python -m pytest -q
-python scripts/codex_evidence.py
+uv run --locked --python 3.11 pytest -q tests/test_spec002_tasks_http.py
+uv run --locked --python 3.11 pytest -q
 ```
+
+The [Evidence Pack](docs/codex-evidence/README.md) describes how to refresh the sanitized Codex timeline.

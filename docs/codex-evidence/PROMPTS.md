@@ -102,3 +102,10 @@ Model and effort come from each run's local Codex rollout where verified.
 |---|---|---|---|
 | HQ · Codex Desktop | Compare the official Design Agent repository and Claude Code article with the local modules. Shorten the root instructions and document which practices fit the current release. | `gpt-6.2-sol` / `high`, HQ chat metadata | [Structure digest](sessions/2026-12-19-hq-repo-structure.md) |
 | Research worker · Gemini Tasks | Find public-source patterns for a small local repo. Compare workflow docs, handoffs, and render verification with alternatives. | Gemini Neon, as displayed in the app. Effort unavailable. | Completed. HQ verified the upstream references and retained the existing approval state and renderer. [Structure digest](sessions/2026-12-19-hq-repo-structure.md) |
+
+## December 19 · Worker 1 locked environment
+
+| Role and surface | Prompt summary | Model and effort | Handback |
+|---|---|---|---|
+| Implementation worker · Antigravity CLI | In an isolated ContentStudio worktree, add pytest and the uv lockfile, preserve all runtime pins and existing tests, then run the HTTP module and full suite. | Claude Opus 5.5 / medium, as displayed in the CLI | [Worker 1 digest](sessions/2026-12-19-worker-1-uv-http.md) |
+| HQ verifier · Codex Desktop | Compare the metadata and lockfile with baseline, then sync and run the same checks from a fresh export and cache. | `gpt-6.2-sol` / `high`, HQ chat metadata | 17 targeted and 195 full tests passed. [Worker 1 digest](sessions/2026-12-19-worker-1-uv-http.md) |
