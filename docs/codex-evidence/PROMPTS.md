@@ -109,3 +109,10 @@ Model and effort come from each run's local Codex rollout where verified.
 |---|---|---|---|
 | Implementation worker · Antigravity CLI | In an isolated ContentStudio worktree, add pytest and the uv lockfile, preserve all runtime pins and existing tests, then run the HTTP module and full suite. | Claude Opus 5.5 / medium, as displayed in the CLI | [Worker 1 digest](sessions/2026-12-19-worker-1-uv-http.md) |
 | HQ verifier · Codex Desktop | Compare the metadata and lockfile with baseline, then sync and run the same checks from a fresh export and cache. | `gpt-6.2-sol` / `high`, HQ chat metadata | 17 targeted and 195 full tests passed. [Worker 1 digest](sessions/2026-12-19-worker-1-uv-http.md) |
+
+## December 19 · Worker 2 judge walkthrough
+
+| Role and surface | Prompt summary | Model and effort | Handback |
+|---|---|---|---|
+| Nested implementation worker · Antigravity CLI | Package the authored SPEC-002 fixture as a two-confirmation CLI. Start from an empty database over real loopback HTTP and publish only the FFmpeg media that binds to the official approval receipt. | Gemini Neon / medium, as displayed in the CLI | Two-file walkthrough and test handback. The worker’s uv command stopped at the Windows cache lock. [Worker 2 digest](sessions/2026-12-19-worker-2-judge-walkthrough.md) |
+| HQ verifier · Codex Desktop | Review the two-file diff, replay both gates in a clean checkout, independently decode the output, exercise refusals, and run the complete suite. | `gpt-6.2-sol` / `high`, HQ chat metadata | Revision 4 preview verified. 36 focused and 203 full tests passed. [Worker 2 digest](sessions/2026-12-19-worker-2-judge-walkthrough.md) |

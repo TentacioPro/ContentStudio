@@ -12,6 +12,7 @@ This folder is the auditable **Codex Evidence Pack** for the **GeeksforGeeks × 
 | [December 19 HQ digest](sessions/2026-12-19-hq-release-coordination.md) | Release decisions, worker briefs and handbacks, local verification, model attribution, and the first open gate |
 | [Repository structure review](sessions/2026-12-19-hq-repo-structure.md) | Primary-source comparisons, independent research handback, and the resulting documentation changes |
 | [Worker 1 locked environment](sessions/2026-12-19-worker-1-uv-http.md) | Antigravity's dependency handback and Codex HQ's independent clean-checkout results |
+| [Worker 2 judge walkthrough](sessions/2026-12-19-worker-2-judge-walkthrough.md) | Nested Antigravity handback, independent Codex HQ replay, verified media binding, and focused and full test results |
 | [Milestone report](../BUILD_MILESTONE.md) and [release brief](../RELEASE_BRIEF.md) | What shipped locally, the evidence behind it, and what remains before submission |
 
 ## What the judges score
@@ -31,8 +32,8 @@ At a milestone, keep the last generated timeline until a scoped export can inclu
 1. **Understand:** Demand/feasibility spikes, hardware baseline (`RTX 3050 4 GB` English `XTTS-v2`), and `AGENTS.md` setup.
 2. **Plan:** Hashed specs (`specs/SPEC-001`..`SPEC-00N`) with red acceptance tests before `src/`.
 3. **Build:** Scoped branches/worktrees using `.agents/skills/`.
-4. **Test:** Unit, real HTTP, and encoded media evidence exists for the local milestone. The locked uv rerun passed 17 cases in the HTTP test module and 195 tests overall. Playwright release review remains pending.
+4. **Test:** Unit, real HTTP, and encoded media evidence exists for the local milestone. The judge walkthrough passed 36 focused tests and 203 overall in a separate locked checkout.
 5. **Review:** Fresh-context spec and standards reviews are captured in the session digests. A clean-checkout Goldfish review is planned for the release candidate.
 6. **Document:** Architecture, setup, milestone report, prompts, and evidence are checked in.
-7. **Ship:** The approved local media has been verified. A judge-ready public runnable release and submission remain pending.
+7. **Ship:** HQ verified the local judge walkthrough and its approval-bound media. Public release and submission are pending.
 8. **Automate:** GitHub Actions and scheduled verification are planned.

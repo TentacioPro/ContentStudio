@@ -21,12 +21,16 @@ Build and test within ContentStudio. Keep the fixtures, release instructions, an
 - The host's old environment had FastAPI 0.116.1 with Starlette 1.10.0. All eight HTTP cases stopped at initialization. A uv dry run resolved the repo's declared runtime pins. Reproduce with that resolved set before proposing a dependency or API change.
 - Route a surviving failure back to HQ with its first failing command and exact error. Preserve the cases that cover approval, retries, concurrency, and rollback.
 
+## Worker 2 · Package the judge walkthrough
+
+**Verified.** The walkthrough starts from an empty temporary database, accepts the authored hook and angle at the first prompt, and approves the exact displayed storyboard at the second. Codex HQ independently rendered the 36-second FFmpeg clip and matched it to approval revision 4. The focused run passed 36 tests and the full suite passed 203. [Worker 2 commands, results, and approval binding](codex-evidence/sessions/2026-12-19-worker-2-judge-walkthrough.md)
+
+Use the [judge walkthrough](../README.md#run-the-judge-walkthrough) as the candidate for fresh-context review. It generates the preview and both sidecars locally.
+
 ## Next gates
 
-1. **Runnable release** · Package an authored fixture walkthrough from an empty demo database. Bind the clear sample preview to the approved storyboard. Use a locally generated 36-second asset or a verified release attachment. Keep the test database out of the release.
-2. **Evidence** · Update the stage scorecard from verified results. Link the milestone report and sanitized evidence. Release readers use the checked-in evidence. Raw rollout ingestion is an explicit task for the authoring seat.
-3. **Goldfish review** · Give the reviewer only the public README, release candidate, and evidence index. Have them follow the instructions from a clean checkout, record the time to the first preview, and return PASS or FIX with the first reproducible problem.
-4. **Publish** · Verify the cleared public copy, commit history, `AGENTS.md`, evidence link, and runnable release. The owner reviews the proposed publication and submits the entry.
+1. **Goldfish review** · Give the reviewer only the public README, release candidate, and evidence index. Have them follow the instructions from a clean checkout, record the time to the first preview, and return PASS or FIX with the first reproducible problem.
+2. **Publish** · Verify the cleared public copy, commit history, `AGENTS.md`, evidence link, and runnable release. Decide whether to attach the verified sample MP4. Keep the temporary database out of release assets. The owner reviews the proposed publication and submits the entry.
 
 ## Worker handback
 
