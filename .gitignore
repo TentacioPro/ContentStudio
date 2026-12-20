@@ -25,3 +25,15 @@ media/renders/*.wav
 data/private_analytics/
 
 docs/codex-evidence/sessions/raw/
+
+# Personal Knowledge Framework / HQ orchestration workspaces (never commit to public competition repo)
+income-hq/
+handbacks/
+desks/
+knowledge/
+registry/
+HQ.lock
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
