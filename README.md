@@ -54,3 +54,7 @@ uv run --locked --python 3.11 python -m scripts.spec002_demo --db <approved data
 uv run --locked --python 3.11 pytest -q tests/test_spec002_tasks_http.py
 uv run --locked --python 3.11 pytest -q
 ```
+
+## License
+
+ContentStudio's own code and documentation are released under the [MIT License](LICENSE). Dependencies keep their own licenses. The optional Remotion composition in `remotion/spec001` uses Remotion, which has [its own license terms](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md). The judge walkthrough doesn't use Remotion.
