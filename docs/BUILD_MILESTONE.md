@@ -2,7 +2,7 @@
 
 **Abishek · Solo build · December 19, 2026**
 
-Local prototype with a judge walkthrough verified from a clean checkout. Release preparation is in progress.
+Local prototype with a judge walkthrough verified from a clean checkout. The v0.1.0 package is built and verified locally.
 
 ## Why I built it
 
@@ -34,7 +34,7 @@ The two caption counts refer to different fixtures. The 80-word result is from t
 
 ## Release scope
 
-The [README](../README.md#run-the-judge-walkthrough) gives the startup command for the locked environment and the judge walkthrough. The walkthrough uses local Python packages and FFmpeg. Fresh-context review and public release preparation are pending. Optional creator tools and locally installed models belong behind explicit configuration. The React studio, five-channel export, retention feedback, and release automation remain planned.
+The [README](../README.md#run-the-judge-walkthrough) gives the startup command for the locked environment and the judge walkthrough. The walkthrough uses local Python packages and FFmpeg. A fresh Codex reviewer passed the release candidate on December 19. Optional creator tools and locally installed models belong behind explicit configuration. The React studio, five-channel export, retention feedback, and release automation remain planned.
 
 The GeeksforGeeks × OpenAI challenge asks for a public repository with commit history and `AGENTS.md`, a Codex evidence pack, and a live URL or runnable release. The working submission target is December 21, one month after the November 21 workshop. [Build with Codex organizer rules](https://www.geeksforgeeks.org/build-with-codex-access-code#build-challenge)
 
