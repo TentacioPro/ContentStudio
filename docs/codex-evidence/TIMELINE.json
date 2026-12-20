@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T13:50:46+05:30",
+  "generated_at": "2026-12-20T15:15:00+05:30",
   "project_filter": "contentstudio",
   "summary": {
-    "session_count": 7,
-    "total_active_minutes": 222,
-    "commit_count": 40,
+    "session_count": 34,
+    "total_active_minutes": 332,
+    "commit_count": 54,
     "models": {
-      "gpt-6.2-sol": 19
+      "gpt-6.2-sol": 51
     },
     "efforts": {
-      "xhigh": 9,
-      "high": 7,
+      "xhigh": 10,
+      "high": 38,
       "medium": 2,
       "low": 1
     }
@@ -21,19 +21,59 @@
       "session_id": "session-0123f0065f0a",
       "cwd": "ContentStudio",
       "start": "2026-12-03T20:56:32.508000+05:30",
-      "end": "2026-12-04T13:50:18.751000+05:30",
-      "active_minutes": 152,
+      "end": "2026-12-04T14:20:49.038000+05:30",
+      "active_minutes": 158,
       "models": {
-        "gpt-6.2-sol": 9
+        "gpt-6.2-sol": 10
       },
       "efforts": {
-        "xhigh": 9
+        "xhigh": 10
       },
-      "tool_calls": 408,
+      "tool_calls": 418,
       "tokens": {
-        "input": 72895859,
-        "cached_input": 71760640,
-        "output": 185553
+        "input": 76616534,
+        "cached_input": 75473280,
+        "output": 192041
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-ffb098286796",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:06:34.532000+05:30",
+      "end": "2026-12-03T21:07:07.412000+05:30",
+      "active_minutes": 1,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 7,
+      "tokens": {
+        "input": 179283,
+        "cached_input": 148992,
+        "output": 843
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-431052fd89bd",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:06:34.450000+05:30",
+      "end": "2026-12-03T21:07:25.543000+05:30",
+      "active_minutes": 1,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 8,
+      "tokens": {
+        "input": 239525,
+        "cached_input": 196736,
+        "output": 1046
       },
       "prompts_preview": []
     },
@@ -78,6 +118,466 @@
       "prompts_preview": []
     },
     {
+      "session_id": "session-56884e197614",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:16:19.440000+05:30",
+      "end": "2026-12-03T21:18:49.254000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 12,
+      "tokens": {
+        "input": 620223,
+        "cached_input": 593280,
+        "output": 4518
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-11cc1de1d41a",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:16:50.261000+05:30",
+      "end": "2026-12-03T21:19:05.719000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 9,
+      "tokens": {
+        "input": 468922,
+        "cached_input": 440320,
+        "output": 4649
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-5fad28b1d34a",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:24:30.937000+05:30",
+      "end": "2026-12-03T21:26:34.405000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 12,
+      "tokens": {
+        "input": 707660,
+        "cached_input": 667520,
+        "output": 3743
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-784da10799d0",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:26:43.145000+05:30",
+      "end": "2026-12-03T21:28:53.701000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 537969,
+        "cached_input": 507520,
+        "output": 3892
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-962a023d2b6c",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:29:50.171000+05:30",
+      "end": "2026-12-03T21:31:54.088000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 528116,
+        "cached_input": 499328,
+        "output": 4754
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-57970db19459",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:30:27.665000+05:30",
+      "end": "2026-12-03T21:31:54.870000+05:30",
+      "active_minutes": 1,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 9,
+      "tokens": {
+        "input": 403691,
+        "cached_input": 383744,
+        "output": 2395
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-f52ff46ecc8c",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:31:15.288000+05:30",
+      "end": "2026-12-03T21:33:10.956000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 517339,
+        "cached_input": 491904,
+        "output": 4404
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-73d88872257f",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:35:17.938000+05:30",
+      "end": "2026-12-03T21:36:57.262000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 469819,
+        "cached_input": 445056,
+        "output": 3629
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-125f7ff75eef",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:35:26.035000+05:30",
+      "end": "2026-12-03T21:36:50.324000+05:30",
+      "active_minutes": 1,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 465596,
+        "cached_input": 439680,
+        "output": 3008
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-6456d8b47356",
+      "cwd": "ContentStudio",
+      "start": "2026-12-03T21:39:28.262000+05:30",
+      "end": "2026-12-04T08:03:02.630000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 2
+      },
+      "efforts": {
+        "high": 2
+      },
+      "tool_calls": 6,
+      "tokens": {
+        "input": 287685,
+        "cached_input": 253312,
+        "output": 2302
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-8c9ec40af1f5",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T08:01:44.049000+05:30",
+      "end": "2026-12-04T08:03:34.778000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 457923,
+        "cached_input": 437632,
+        "output": 1980
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-86aa350052f8",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:41:02.157000+05:30",
+      "end": "2026-12-04T09:54:16.337000+05:30",
+      "active_minutes": 13,
+      "models": {
+        "gpt-6.2-sol": 2
+      },
+      "efforts": {
+        "high": 2
+      },
+      "tool_calls": 37,
+      "tokens": {
+        "input": 2463300,
+        "cached_input": 2408960,
+        "output": 23368
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-05484238246e",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:43:40.061000+05:30",
+      "end": "2026-12-04T10:11:38.253000+05:30",
+      "active_minutes": 28,
+      "models": {
+        "gpt-6.2-sol": 3
+      },
+      "efforts": {
+        "high": 3
+      },
+      "tool_calls": 79,
+      "tokens": {
+        "input": 6442352,
+        "cached_input": 6362112,
+        "output": 48225
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-cdebad084048",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:50:00.994000+05:30",
+      "end": "2026-12-04T09:51:49.963000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 9,
+      "tokens": {
+        "input": 488802,
+        "cached_input": 458752,
+        "output": 3790
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-e2d1295d630a",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:50:11.333000+05:30",
+      "end": "2026-12-04T09:52:29.502000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 11,
+      "tokens": {
+        "input": 736714,
+        "cached_input": 695936,
+        "output": 4554
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-699cbe2d72c8",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:54:29.618000+05:30",
+      "end": "2026-12-04T09:55:46.160000+05:30",
+      "active_minutes": 1,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 8,
+      "tokens": {
+        "input": 419659,
+        "cached_input": 392064,
+        "output": 2745
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-ae2208bbe056",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:54:38.637000+05:30",
+      "end": "2026-12-04T09:56:37.407000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 573736,
+        "cached_input": 536960,
+        "output": 4023
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-660142279465",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:57:48.166000+05:30",
+      "end": "2026-12-04T10:12:00.008000+05:30",
+      "active_minutes": 14,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 49,
+      "tokens": {
+        "input": 3569337,
+        "cached_input": 3514624,
+        "output": 20671
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-fd568612c08b",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:58:49.453000+05:30",
+      "end": "2026-12-04T10:01:59.330000+05:30",
+      "active_minutes": 3,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 13,
+      "tokens": {
+        "input": 773854,
+        "cached_input": 734976,
+        "output": 6374
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-63af5441a9ca",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T09:58:58.145000+05:30",
+      "end": "2026-12-04T10:00:36.758000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 8,
+      "tokens": {
+        "input": 445447,
+        "cached_input": 409728,
+        "output": 2892
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-4203141136af",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T10:07:08.822000+05:30",
+      "end": "2026-12-04T10:09:15.532000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 509729,
+        "cached_input": 452352,
+        "output": 3874
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-5a64addbec0b",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T10:07:17.843000+05:30",
+      "end": "2026-12-04T10:09:18.554000+05:30",
+      "active_minutes": 2,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 10,
+      "tokens": {
+        "input": 543919,
+        "cached_input": 505216,
+        "output": 3470
+      },
+      "prompts_preview": []
+    },
+    {
+      "session_id": "session-c0139789b630",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T13:14:21.752000+05:30",
+      "end": "2026-12-04T13:17:24.539000+05:30",
+      "active_minutes": 3,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 11,
+      "tokens": {
+        "input": 577459,
+        "cached_input": 532480,
+        "output": 5633
+      },
+      "prompts_preview": []
+    },
+    {
       "session_id": "session-423d6adae8c0",
       "cwd": "ContentStudio",
       "start": "2026-12-04T13:19:43.858000+05:30",
@@ -118,6 +618,26 @@
       "prompts_preview": []
     },
     {
+      "session_id": "session-f442c6da24d5",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T13:25:32.073000+05:30",
+      "end": "2026-12-04T13:28:11.626000+05:30",
+      "active_minutes": 3,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 11,
+      "tokens": {
+        "input": 574801,
+        "cached_input": 545536,
+        "output": 4612
+      },
+      "prompts_preview": []
+    },
+    {
       "session_id": "session-97432de3563c",
       "cwd": "ContentStudio",
       "start": "2026-12-04T13:31:33.020000+05:30",
@@ -138,224 +658,314 @@
       "prompts_preview": []
     },
     {
+      "session_id": "session-2d99be51fc60",
+      "cwd": "ContentStudio",
+      "start": "2026-12-04T13:42:32.745000+05:30",
+      "end": "2026-12-04T13:46:12.471000+05:30",
+      "active_minutes": 4,
+      "models": {
+        "gpt-6.2-sol": 1
+      },
+      "efforts": {
+        "high": 1
+      },
+      "tool_calls": 13,
+      "tokens": {
+        "input": 635799,
+        "cached_input": 598016,
+        "output": 7547
+      },
+      "prompts_preview": []
+    },
+    {
       "session_id": "session-cdfc32492520",
       "cwd": "ContentStudio",
       "start": "2026-12-04T13:48:43.856000+05:30",
-      "end": "2026-12-04T13:50:39.938000+05:30",
-      "active_minutes": 2,
+      "end": "2026-12-04T13:51:55.804000+05:30",
+      "active_minutes": 3,
       "models": {
         "gpt-6.2-sol": 1
       },
       "efforts": {
         "low": 1
       },
-      "tool_calls": 11,
+      "tool_calls": 17,
       "tokens": {
-        "input": 429811,
-        "cached_input": 393216,
-        "output": 3835
+        "input": 894698,
+        "cached_input": 849408,
+        "output": 6339
       },
       "prompts_preview": []
     }
   ],
   "commits": [
     {
-      "sha": "4f68fe9b",
+      "sha": "370084b1",
+      "ts": "2026-12-20T12:14:59+05:30",
+      "subject": "docs: add the MIT license"
+    },
+    {
+      "sha": "1b81e94e",
+      "ts": "2026-12-20T02:05:21+05:30",
+      "subject": "docs(evidence): record the local public-release verification"
+    },
+    {
+      "sha": "9d7afeff",
+      "ts": "2026-12-20T02:01:22+05:30",
+      "subject": "docs: describe the public history and portable examples"
+    },
+    {
+      "sha": "87c40389",
+      "ts": "2026-12-20T01:59:23+05:30",
+      "subject": "docs: clarify the authored closing edit"
+    },
+    {
+      "sha": "486330a5",
+      "ts": "2026-12-20T01:57:13+05:30",
+      "subject": "docs: prepare the judge-facing v0.1.0 release"
+    },
+    {
+      "sha": "5c1ccaba",
+      "ts": "2026-12-20T01:51:22+05:30",
+      "subject": "docs(evidence): record the Goldfish release review"
+    },
+    {
+      "sha": "0f9f29ba",
+      "ts": "2026-12-20T01:31:08+05:30",
+      "subject": "feat: add the approval-bound judge walkthrough"
+    },
+    {
+      "sha": "dbe4e26c",
+      "ts": "2026-12-20T01:03:50+05:30",
+      "subject": "build: lock ContentStudio environment and record Worker 1 verification"
+    },
+    {
+      "sha": "ed59d487",
+      "ts": "2026-12-19T20:56:41+05:30",
+      "subject": "docs: slim agent instructions and map the release workflow"
+    },
+    {
+      "sha": "2432f6ce",
+      "ts": "2026-12-19T20:49:07+05:30",
+      "subject": "docs(evidence): record HQ coordination and verified worker handbacks"
+    },
+    {
+      "sha": "2953745d",
+      "ts": "2026-12-19T20:41:19+05:30",
+      "subject": "docs: record ContentStudio milestone and release brief"
+    },
+    {
+      "sha": "f1e71858",
+      "ts": "2026-12-04T13:54:27+05:30",
+      "subject": "docs(evidence): record SPEC-002 doc-main-integration"
+    },
+    {
+      "sha": "7929206b",
+      "ts": "2026-12-04T13:52:31+05:30",
+      "subject": "docs(evidence): record SPEC-002 doc-sync-worker"
+    },
+    {
+      "sha": "eaddf724",
+      "ts": "2026-12-04T13:51:43+05:30",
+      "subject": "docs: record SPEC-002 completion and verification"
+    },
+    {
+      "sha": "081d561a",
       "ts": "2026-12-04T13:47:47+05:30",
       "subject": "docs(evidence): record SPEC-002 evidence-rollout-backfill"
     },
     {
-      "sha": "abc6c0da",
+      "sha": "e9394e49",
       "ts": "2026-12-04T13:47:47+05:30",
       "subject": "docs(evidence): backfill SPEC-002 rollout digests"
     },
     {
-      "sha": "fa476560",
+      "sha": "0c790acd",
       "ts": "2026-12-04T13:47:46+05:30",
       "subject": "docs(evidence): record SPEC-002 evidence-main-integration"
     },
     {
-      "sha": "9339535b",
+      "sha": "0cfcf8d8",
       "ts": "2026-12-04T13:46:22+05:30",
       "subject": "merge: integrate reviewed SPEC-002 evidence exporter"
     },
     {
-      "sha": "5bc1179b",
+      "sha": "c48d16b3",
       "ts": "2026-12-04T13:46:22+05:30",
       "subject": "docs(evidence): record SPEC-002 evidence-first-review"
     },
     {
-      "sha": "353a26c4",
+      "sha": "04a16606",
       "ts": "2026-12-04T13:42:09+05:30",
       "subject": "docs(evidence): record SPEC-002 evidence-worker"
     },
     {
-      "sha": "8898ecad",
+      "sha": "8bc656bc",
       "ts": "2026-12-04T13:38:33+05:30",
       "subject": "Match ContentStudio rollouts using confirmed shell execution"
     },
     {
-      "sha": "bc8dc4d3",
+      "sha": "a4b33816",
       "ts": "2026-12-04T13:29:53+05:30",
       "subject": "docs(evidence): record SPEC-002 preview-main-integration"
     },
     {
-      "sha": "db1ad81a",
+      "sha": "6c539df0",
       "ts": "2026-12-04T13:28:25+05:30",
       "subject": "merge: integrate reviewed SPEC-002 demo preview"
     },
     {
-      "sha": "f552d318",
+      "sha": "04b8429d",
       "ts": "2026-12-04T13:28:24+05:30",
       "subject": "docs(evidence): record SPEC-002 preview-final-review"
     },
     {
-      "sha": "957c7bc0",
+      "sha": "d6dae443",
       "ts": "2026-12-04T13:25:22+05:30",
       "subject": "docs(evidence): record SPEC-002 preview-fix1-worker"
     },
     {
-      "sha": "3f116325",
+      "sha": "803f6e5e",
       "ts": "2026-12-04T13:25:04+05:30",
       "subject": "SPEC-002(preview): require canonical demo approval for media binding"
     },
     {
-      "sha": "de31e96c",
+      "sha": "0cff2aa7",
       "ts": "2026-12-04T13:22:20+05:30",
       "subject": "docs(evidence): record SPEC-002 preview-first-review"
     },
     {
-      "sha": "c6a3da05",
+      "sha": "fb0a6624",
       "ts": "2026-12-04T13:19:33+05:30",
       "subject": "docs(evidence): record SPEC-002 preview-recovery"
     },
     {
-      "sha": "77fa5650",
+      "sha": "2fee190d",
       "ts": "2026-12-04T13:19:33+05:30",
       "subject": "SPEC-002(preview): render and bind the approved demo clip"
     },
     {
-      "sha": "b0694ffa",
+      "sha": "66b60eb1",
       "ts": "2026-12-04T13:18:30+05:30",
       "subject": "docs(evidence): record SPEC-002 service-main-integration"
     },
     {
-      "sha": "92667d48",
+      "sha": "f26339e3",
       "ts": "2026-12-04T13:17:33+05:30",
       "subject": "merge: integrate reviewed SPEC-002 approval service"
     },
     {
-      "sha": "9b76599b",
+      "sha": "76397782",
       "ts": "2026-12-04T13:17:33+05:30",
       "subject": "docs(evidence): record SPEC-002 service-final-review"
     },
     {
-      "sha": "3e150ce5",
+      "sha": "f76a0124",
       "ts": "2026-12-04T13:14:10+05:30",
       "subject": "docs(evidence): record SPEC-002 service-fix2-recovery"
     },
     {
-      "sha": "2af40cbf",
+      "sha": "bca6acd3",
       "ts": "2026-12-04T13:14:10+05:30",
       "subject": "SPEC-002(service): reject Windows database path aliases"
     },
     {
-      "sha": "b3f10f48",
+      "sha": "1716693d",
       "ts": "2026-12-04T10:06:46+05:30",
       "subject": "SPEC-002(service): guard checkout data and verify the demo over HTTP"
     },
     {
-      "sha": "f5fba8ff",
+      "sha": "f714eb6b",
       "ts": "2026-12-04T09:58:23+05:30",
       "subject": "SPEC-002(service): persist editorial gates and approvals"
     },
     {
-      "sha": "5381367f",
+      "sha": "f1d4f638",
       "ts": "2026-12-04T09:56:50+05:30",
       "subject": "merge: integrate reviewed SPEC-002 storyboard compiler"
     },
     {
-      "sha": "e7113269",
+      "sha": "74ebbe27",
       "ts": "2026-12-04T09:54:04+05:30",
       "subject": "SPEC-002(compiler): cover rubric and validation boundaries"
     },
     {
-      "sha": "e12123d4",
+      "sha": "b98fcd5c",
       "ts": "2026-12-04T09:49:39+05:30",
       "subject": "SPEC-002(compiler): validate and compile sourced storyboards"
     },
     {
-      "sha": "066f9404",
+      "sha": "a4c2b658",
       "ts": "2026-12-04T09:23:26+05:30",
       "subject": "docs(plan): revise SPEC-002 demo and approval handoff"
     },
     {
-      "sha": "f49bd0b0",
+      "sha": "fc4a205d",
       "ts": "2026-12-04T08:49:50+05:30",
       "subject": "docs(plan): draft SPEC-002 storyboard and human gates"
     },
     {
-      "sha": "08e9808b",
+      "sha": "ce2e6ec9",
       "ts": "2026-12-04T08:06:02+05:30",
       "subject": "docs(evidence): record SPEC-001 spike and review results"
     },
     {
-      "sha": "5bbcb6dc",
+      "sha": "e26c20bb",
       "ts": "2026-12-04T08:03:23+05:30",
       "subject": "merge: integrate reviewed SPEC-001 voice spike"
     },
     {
-      "sha": "a25091ba",
+      "sha": "a32cd52c",
       "ts": "2026-12-03T21:39:14+05:30",
       "subject": "SPEC-001(voice): run CLI gate tests with pytest alone"
     },
     {
-      "sha": "0a5e352c",
+      "sha": "bc48d795",
       "ts": "2026-12-03T21:35:02+05:30",
       "subject": "SPEC-001(voice): cover CLI validation gates"
     },
     {
-      "sha": "45e4c53e",
+      "sha": "77bafe6c",
       "ts": "2026-12-03T21:32:18+05:30",
       "subject": "merge: integrate reviewed SPEC-001 render spike"
     },
     {
-      "sha": "3235171b",
+      "sha": "6b6c9085",
       "ts": "2026-12-03T21:30:06+05:30",
       "subject": "SPEC-001(render): test equal-duration caption collisions"
     },
     {
-      "sha": "f8255656",
+      "sha": "c2acdef7",
       "ts": "2026-12-03T21:29:19+05:30",
       "subject": "SPEC-001(voice): add local voice and timestamp spike"
     },
     {
-      "sha": "f27ecb71",
+      "sha": "068c117a",
       "ts": "2026-12-03T21:24:04+05:30",
       "subject": "SPEC-001(render): preserve captions between video frames"
     },
     {
-      "sha": "f74dcfa2",
+      "sha": "c502d9f1",
       "ts": "2026-12-03T21:15:47+05:30",
       "subject": "SPEC-001(render): verify vertical clips and captions fallback"
     },
     {
-      "sha": "86cdd75c",
+      "sha": "9a8c44e5",
       "ts": "2026-12-03T21:05:35+05:30",
       "subject": "chore(evidence): keep raw Codex worker logs local"
     },
     {
-      "sha": "fd580941",
+      "sha": "b57e99ca",
       "ts": "2026-12-03T21:01:10+05:30",
       "subject": "docs(plan): define SPEC-001 voice and render spike"
     },
     {
-      "sha": "c55eab9f",
+      "sha": "3c07a905",
       "ts": "2026-11-26T17:38:23+05:30",
       "subject": "docs(stage-1): capture full Build-with-Codex context, specs, design studio rules, and skills"
     },
     {
-      "sha": "46e84970",
+      "sha": "eaee39bf",
       "ts": "2026-11-26T16:42:17+05:30",
       "subject": "chore(stage-1): initialize ContentStudio with AGENTS.md and Codex Evidence Pack"
     }
