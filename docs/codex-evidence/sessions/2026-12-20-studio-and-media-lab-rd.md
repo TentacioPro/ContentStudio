@@ -1,17 +1,17 @@
 ---
 date: "2026-12-20"
 stage: "Understand, Plan, Build, Test, Review, Document, Ship, Automate"
-spec: "Post-v0.1.0 local R&D expansion (Antigravity Orchestrator + Workers, kept outside frozen v0.1.0 judge release)"
-role: "multi-worker studio, media craft, acoustic QA, and UX R&D digest (Antigravity)"
+spec: "Post-v0.1.0 local Studio and Media Lab R&D expansion (kept outside frozen v0.1.0 judge release)"
+role: "multi-worker studio, media craft, acoustic QA, and UX R&D digest"
 base_commit: "370084b1d6083e41f18a3427c7a50a51f7192106"
 antigravity_model: "Gemini / Antigravity Orchestrator + parallel workers"
 antigravity_effort: "high (iterative multi-pass visual, acoustic, UX/AX, and Playwright QA)"
 raw_log: null
 ---
 
-# December 19–20 · Antigravity Orchestrator & Worker R&D Evidence Digest
+# December 19–20 · Studio & Media Lab R&D Evidence Digest
 
-This sanitized digest records the full local R&D expansion conducted in Antigravity across December 19–20 using the **HQ -> Knowledge Framework -> Orchestrator + Scoped Worker** pattern while keeping the frozen `v0.1.0` judge release (`370084b1`) completely untouched and clean (`git status` verified empty throughout).
+This sanitized digest records the full local Studio & Media Lab R&D expansion conducted across December 19–20 using the **HQ -> Knowledge Framework -> Orchestrator + Scoped Worker** pattern while keeping the frozen `v0.1.0` judge release (`370084b1`) completely untouched and clean (`git status` verified empty throughout).
 
 > **Scope transparency:** All R&D experiments summarized below were built and verified in local gitignored workspaces (`*.local.*`) layered on top of ContentStudio's real `SPEC-002` FastAPI approval/audit API. They are documented here as evidence of post-MVP product engineering, multimodal QA discipline, and multi-agent orchestration, without bloating or destabilizing the standalone MIT `v0.1.0` judge package.
 
