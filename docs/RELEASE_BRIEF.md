@@ -6,7 +6,7 @@ A fresh Windows checkout runs the existing SPEC-002 approval-and-preview workflo
 
 ## Checkout and ownership
 
-Content Studio HQ owns scope and integration. Each Antigravity or Codex implementation worker gets one brief, one checkout, and ownership of the files listed in its brief. Gemini research workers use public sources and return a handback to HQ. Switch to a second subscription when the current seat is blocked by quota. Carry forward this brief, the verified baseline, and the last handback.
+Content Studio HQ owns scope and integration. Each Antigravity or Codex implementation worker gets one brief, one checkout, and ownership of the files listed in its brief. Gemini research workers use public sources and return a handback to HQ. When a seat is blocked, carry forward this brief, the verified baseline, and the last handback.
 
 ## Scope
 
